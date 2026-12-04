@@ -1,0 +1,607 @@
+# ProtoPure
+
+A pipeline for automated extraction of protein purification conditions from scientific publications using Large Language Models (LLMs). It classifies papers, extracts Methods sections, structures purification data, and evaluates extraction quality against curated ground truths.
+
+---
+
+## Quick Start — Run the Full Pipeline
+
+`jobs/run_pipeline_extraction.sh` runs the entire pipeline from a UniProt table to structured purification data. Choose `rag` or `norag` extraction mode.
+
+```bash
+conda activate llm_extractor_enviroment
+
+bash jobs/run_pipeline_extraction.sh \
+  -s protopure/ \
+  -u data/uniprot/your_table.tsv.gz \
+  -a api_keys.txt \
+  -l api_keys_llama.txt \
+  -e "your@email.com" \
+  -U "your@email.com" \
+  -j outputs/ \
+  -o artifacts/ \
+  -g norag \
+  -M gpt-4.1-mini
+```
+
+| Flag | Required | Description |
+|---|---|---|
+| `-s` | yes | Path to the `protopure/` package directory |
+| `-u` | yes | UniProt table (`.tsv` or `.tsv.gz`) |
+| `-a` | yes | Publisher API keys file (`api_keys.txt`) |
+| `-l` | yes | LlamaCloud API key file (`api_keys_llama.txt`) |
+| `-e` | yes | Email for NCBI Entrez |
+| `-U` | yes | User/email hint passed to the extraction step |
+| `-j` | yes | Output directory for all JSON files |
+| `-o` | yes | Output directory for PDFs and vector store |
+| `-g` | yes | Extraction mode: `rag` or `norag` |
+| `-m` | no | Max papers to download (default: `15`) |
+| `-M` | no | OpenAI model name (default: `gpt-4.1-mini`) |
+
+Requires `OPENAI_API_KEY` set in the environment. At the end the script prints the paths to all outputs.
+
+---
+
+## Overview
+
+```
+UniProt table
+      │
+      ▼
+1. Download papers (PDFs/XMLs from PubMed)
+      │
+      ▼
+2. Classify papers (LlamaParse )
+      │
+      ▼
+3. Extract Methods sections (OpenAI structured output)
+      │
+      ├──────────────────────┐
+      ▼                      ▼
+4a. Extract purification   4b. Extract purification
+    (no RAG)                   (RAG + ChromaDB)
+      │                      │
+      └──────────┬───────────┘
+                 ▼
+5. Deduplicate / filter
+                 │
+                 ▼
+6. Evaluate vs. ground truth (LLM scoring + NLP metrics)
+                 │
+                 ▼
+7. Embed + cluster extracted fields (create_clustering_plots.py)
+                 │
+                 ▼
+   Per-field UMAP plots · cluster CSVs · Silhouette / Davies-Bouldin scores
+```
+
+---
+
+## Repository Structure
+
+```
+protopure/
+├── protopure/                        # the pipeline, in the order it runs
+│   ├── retrieve/                     # paperscraper download, UniProt -> PMID
+│   ├── classify/                     # paper classification
+│   ├── methods/                      # Methods-section extraction
+│   ├── purification/                 # schema extraction (RAG and no-RAG)
+│   ├── cluster/                      # embedding + community detection
+│   ├── uniprot/                      # UniProt annotation joins
+│   ├── prompts/                      # Pydantic schemas and prompt templates
+│   │   ├── extractor.py              # ProteinPurification / InformationProteins
+│   │   ├── extract_methods.py        # MethodsSection schema
+│   │   ├── prompt.py                 # extraction prompts (no RAG)
+│   │   ├── prompt_rag.py             # extraction prompts (with RAG)
+│   │   └── evaluator.py              # LLM-as-judge prompts
+│   └── common/                       # shared loaders, converters, metrics
+├── analysis/                         # scripts that produce the paper's figures
+│   ├── benchmark/                    # extraction quality, LLM judge, BERTScore
+│   ├── grid/                         # embedding-model grid search
+│   └── corpus/                       # corpus-scale figures
+├── jobs/                             # Slurm submitters and replication scripts
+├── data/
+│   ├── ground_truth/                 # curated gold-standard records
+│   ├── corpus/                       # per-collection PMID manifests
+│   └── uniprot/                      # UniProt source tables (.tsv.gz)
+├── deposit/                          # builds and uploads the Zenodo record
+├── reproducibility/                  # input checksums + verification script
+├── tools/                            # text-audit scanners
+├── environment.yml
+└── LICENSE
+```
+
+Generated output (`outputs/`, `pdfs/`, `vectorstores/`, figures) is excluded from git tracking; see `.gitignore`. The published data, including the extracted records, cluster assignments and sentence embeddings, is deposited at Zenodo (DOI: 10.5281/zenodo.24767276).
+
+---
+
+## Installation
+
+```bash
+conda env create -f environment.yml
+conda activate llm_extractor_enviroment
+```
+
+---
+
+## API Keys Setup
+
+Three API keys are required before running the pipeline.
+
+### 1. OpenAI API key
+
+Set it as an environment variable (add to your `.bashrc` / `.zshrc` for persistence):
+
+```bash
+export OPENAI_API_KEY="sk-..."
+```
+
+### 2. LlamaCloud API key (`api_keys_llama.txt`)
+
+Used by `llama_classification_v2.py` to classify papers via LlamaParse.
+
+1. Go to [cloud.llamaindex.ai](https://cloud.llamaindex.ai) and sign in.
+2. Click **API Key** in the left sidebar.
+3. Click **Generate New Key**, give it a name, and click **Create new key**.
+4. Copy the key immediately (it won't be shown again).
+5. Paste it into `api_keys_llama.txt`:
+
+```
+llx-your-key-here
+```
+
+Reference: [LlamaCloud API Key docs](https://developers.llamaindex.ai/python/cloud/general/api_key/)
+
+### 3. Publisher API keys (`api_keys.txt`)
+
+Used by `download_from_paperscraper.py` to download full-text PDFs. You need keys from the publishers whose content you want to access.
+
+#### Elsevier
+
+1. Go to the [Elsevier Developer Portal](https://dev.elsevier.com/) and register for an account.
+2. Create a new application to receive a personal API key.
+3. Access is available to researchers at subscribing academic institutions for non-commercial TDM purposes.
+
+Reference: [Elsevier Text and Data Mining policy](https://www.elsevier.com/about/policies-and-standards/text-and-data-mining)
+
+#### Wiley
+
+1. Go to the [Wiley TDM Token portal](https://static.wiley.com/tdm/) and accept the click-through TDM licence agreement.
+2. You will receive a **Client API Token** (requires an ORCID ID and institutional subscription).
+3. The token is passed as the `Wiley-TDM-Client-Token` header in API requests — `paperscraper` handles this automatically when the key is present in `api_keys.txt`.
+
+Reference: [Wiley Text and Data Mining](https://onlinelibrary.wiley.com/library-info/resources/text-and-datamining)
+
+#### `api_keys.txt` format
+
+Add one key per line in the format expected by paperscraper:
+
+```
+elsevier your-elsevier-api-key
+wiley your-wiley-tdm-token
+```
+
+---
+
+## Scripts
+
+### 1. Download papers — `protopure/retrieve/download_from_paperscraper.py`
+
+Downloads PDFs/XMLs from PubMed based on a UniProt table.
+
+```bash
+python protopure/retrieve/download_from_paperscraper.py \
+  -c path/to/uniprot_table.tsv \
+  -a api_keys.txt \
+  -e your@email.com \
+  -j output_metadata.json \
+  -o path/to/pdfs/
+```
+
+| Argument | Description |
+|---|---|
+| `-c` / `--csv` | UniProt CSV/TSV file |
+| `-pc` / `--pmid_col` | Column name containing PMIDs |
+| `-a` / `--api_keys_txt` | File with publisher API keys |
+| `-e` / `--email` | Email for NCBI Entrez |
+| `-ea` / `--entrez_api_key` | NCBI Entrez API key (optional) |
+| `-j` / `--json_name` | Output metadata JSON path |
+| `-m` / `--max` | Max number of papers to download |
+| `-o` / `--output` | Output directory for PDFs/XMLs |
+
+---
+
+### 2. Classify papers — `protopure/classify/llama_classification_v2.py`
+
+Uses LlamaParse to classify
+
+```bash
+python protopure/classify/llama_classification_v2.py \
+  manifest.txt \
+  api_keys_llama.txt \
+  --outdir path/to/output/ \
+  --premium \
+  --instruction path/to/instruction.txt
+```
+
+| Argument | Description |
+|---|---|
+| `input_manifest` | `.txt` list of PDF paths or `.json` manifest |
+| `api_key_file` | Path to LlamaCloud API key file (optional) |
+| `--outdir` | Output directory for CSV and log files |
+| `--premium` | Enable LlamaParse premium mode |
+| `--instruction` | Path to custom parsing instruction file |
+
+Output: JSON with one entry per file and classification text. The script saves results **incrementally** after each file and resumes from an existing output if re-run after a failure.
+
+---
+
+### 2b. Filter classified papers — `protopure/classify/extract_classified_as_enzymology_v2.py`
+
+Filters the CSV output above to keep only papers classified as enzymology.
+
+```bash
+python protopure/classify/extract_classified_as_enzymology_v2.py \
+  path/to/classification.csv \
+  --output classified_enzymology.json
+```
+
+---
+
+### 3. Extract Methods sections — `protopure/methods/extract_methods_server.py`
+
+Extracts Methods sections from paper text using OpenAI structured output.
+
+```bash
+python protopure/methods/extract_methods_server.py \
+  -f path/to/pdfs/ \
+  -j path/to/metadata.json \
+  -m gpt-4.1-mini \
+  --out extracted_methods.json
+```
+
+| Argument | Description |
+|---|---|
+| `-f` / `--folder` | Folder with PDFs or XMLs |
+| `-j` / `--json_files` | JSON with document metadata |
+| `-m` / `--model` | OpenAI model name (default: `gpt-4.1-mini`) |
+| `--out` | Output JSON path |
+
+Output structure: `{pmid: {section_title, page_numbers, full_text, subsections}}`
+
+---
+
+### 4a. Extract purification conditions (no RAG) — `protopure/purification/get_purification_methods_no_rag.py`
+
+Extracts structured purification data from Methods text without retrieval augmentation.
+
+```bash
+# Sequential mode (default)
+python protopure/purification/get_purification_methods_no_rag.py \
+  -j extracted_methods.json \
+  -m gpt-4.1 \
+  -jn "methods_text" \
+  -o outputs/purification_collection/no_rag/output.json
+
+# Batch mode — 50% cost reduction via OpenAI Batch API (up to 24h turnaround)
+python protopure/purification/get_purification_methods_no_rag.py \
+  -j extracted_methods.json \
+  -m gpt-4.1 \
+  -jn "methods_text" \
+  -o outputs/purification_collection/no_rag/output.json \
+  --batch
+```
+
+| Argument | Description |
+|---|---|
+| `-j` / `--json` | Input JSON with Methods text |
+| `-m` / `--model` | OpenAI model name |
+| `-jn` / `--json_name` | Key in the JSON containing the Methods text |
+| `-o` / `--output` | Output JSON path |
+| `--batch` | Use OpenAI Batch API (50% cheaper, async, up to 24h) |
+
+Both modes save results **incrementally** and support **resume** — re-running the same command after an interruption skips already-completed entries. In batch mode, the batch ID is saved to `<output>.batch_id` so polling can resume if the process is killed.
+
+---
+
+### 4b. Extract purification conditions (RAG) — `protopure/purification/get_purification_methods_rag.py`
+
+Same as above but uses ChromaDB vector store for retrieval-augmented generation.
+
+```bash
+python protopure/purification/get_purification_methods_rag.py \
+  -j extracted_methods.json \
+  -m gpt-4.1 \
+  -jn "methods_text" \
+  -v vectorstores/azo_600_100 \
+  -cs 600 \
+  -co 100 \
+  -o outputs/purification_collection/with_rag/output.json
+```
+
+| Argument | Description |
+|---|---|
+| `-j` / `--json` | Input JSON with Methods text |
+| `-m` / `--model` | OpenAI model name |
+| `-jn` / `--json_name` | Key in the JSON containing the Methods text |
+| `-v` / `--vector_store` | Path to ChromaDB vector store (created if absent) |
+| `-cs` / `--chunk_size` | Chunk size for vector store (default: 600) |
+| `-co` / `--chunk_overlap` | Chunk overlap for vector store (default: 100) |
+| `-o` / `--output` | Output JSON path |
+
+Output structure for both extraction scripts:
+```json
+{
+  "12345678": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Escherichia coli",
+        "strain": "BL21(DE3)",
+        "expression_strain": "BL21(DE3)",
+        "plasmid": "pET28a",
+        "molecular_weight": "35 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 0.5 mM",
+        "induction_temperature": "18°C",
+        "lysis_buffer": "50 mM Tris-HCl pH 7.5, 300 mM NaCl",
+        "elution_buffer": "50 mM Tris-HCl pH 7.5, 300 mM NaCl, 250 mM imidazole",
+        "desalting_process": "dialysis against 50 mM Tris-HCl pH 7.5"
+      }
+    ]
+  }
+}
+```
+
+---
+
+### 5. Deduplicate extractions — `protopure/classify/filter_pdfs_json.py`
+
+Removes keys already present in the main output and deduplicates across multiple input JSONs, useful when running extraction in batches.
+
+```bash
+python protopure/classify/filter_pdfs_json.py \
+  -jt outputs/purification_collection/no_rag/main.json \
+  -js batch1.json batch2.json \
+  -od path/to/out1/ path/to/out2/
+```
+
+| Argument | Description |
+|---|---|
+| `-jt` / `--json_t` | Main JSON (already-processed keys) |
+| `-js` / `--jsons` | One or more new batch JSONs |
+| `-od` / `--out_dir` | Output directories (one per input) |
+| `--suffix` | Suffix appended to output filenames (default: `_filtered`) |
+
+---
+
+### 6a. Evaluate with LLM — `protopure/common/evaluation_by_llm_2.py`
+
+Compares extracted data against ground truth using an LLM as judge (0–10 score per field).
+
+```bash
+python protopure/common/evaluation_by_llm_2.py \
+  -j outputs/purification_collection/no_rag/output.json \
+  -gt data/ground_truth/ground_truth.json \
+  -m gpt-4.1 \
+  -o outputs/evaluation_llm_results/eval_output.json
+```
+
+| Argument | Description |
+|---|---|
+| `-j` / `--json` | Extracted results JSON |
+| `-gt` / `--ground_truth_json` | Ground truth JSON |
+| `-m` / `--model` | OpenAI model for evaluation |
+| `-o` / `--output` | Output evaluation JSON path |
+
+---
+
+### 6b. Compute NLP metrics — `protopure/common/get_metrics_nlp.py`
+
+Computes BLEU, METEOR, ROUGE, BERTScore, and TF-IDF cosine similarity between extracted text and ground truth.
+
+```bash
+python protopure/common/get_metrics_nlp.py \
+  -jl outputs/purification_collection/no_rag/output.json \
+  -j data/ground_truth/ground_truth.json \
+  -o results/nlp_metrics.json \
+  -t Purification
+```
+
+| Argument | Description |
+|---|---|
+| `-jl` / `--json_llm` | LLM extraction results JSON |
+| `-j` / `--json_gt` | Ground truth JSON (optional) |
+| `-o` / `--output` | Output path |
+| `-t` / `--type` | Analysis type: `Extraction` or `Purification` |
+
+---
+
+### 7. Embed + cluster extracted fields — `protopure/cluster/create_clustering_plots.py`
+
+#### What it does
+
+After purification data has been extracted, this script answers the question: **what patterns exist across all the extracted values?** It works field-by-field — it takes every value for, say, `inducer` across all proteins in the dataset, embeds them with a biomedical language model, and groups semantically similar ones into clusters. The same is done independently for every field (`organism_source`, `expression_strain`, `plasmid`, `lysis_buffer`, etc.).
+
+This is useful for:
+- **Discovering common conditions** — e.g., which inducers, buffers, or temperatures are most frequently reported across the literature.
+- **Quality control** — noisy or hallucinated extractions tend to be isolated as `NOISE` points with no cluster neighbours.
+- **Comparative analysis** — comparing cluster distributions between protein families or between RAG vs. no-RAG extractions.
+
+#### How it works internally
+
+1. **Embedding** — each extracted field value is encoded with a `SentenceTransformer` model (default: `neuml/pubmedbert-base-embeddings`, trained on biomedical text). Embeddings are saved to a `.pkl` file so they can be reused without re-running the model.
+2. **Community detection** — for each field, cosine similarity between all pairs of embeddings is computed. Entries above `--threshold` that form groups of at least `--min_community_size` are assigned to the same cluster. Everything else is labelled `NOISE`.
+3. **UMAP projection** — the high-dimensional embeddings are reduced to 2D with UMAP for visualisation. Each point is a single extracted value, coloured by cluster.
+4. **Metrics** — Silhouette score (cosine) and Davies-Bouldin index are computed per field to quantify cluster quality.
+
+#### Usage
+
+```bash
+# Embed only (no clustering) — fast, saves a .pkl for later reuse
+python protopure/cluster/create_clustering_plots.py \
+  -j outputs/purification_collection/no_rag/output.json \
+  -o outputs/clusters/azo
+
+# Embed + cluster + plot
+python protopure/cluster/create_clustering_plots.py \
+  -j outputs/purification_collection/no_rag/output.json \
+  -o outputs/clusters/azo \
+  -m neuml/pubmedbert-base-embeddings \
+  --clustering \
+  -min 5 \
+  -t 0.75
+```
+
+| Argument | Description |
+|---|---|
+| `-j` / `--json` | Purification extraction JSON (output of step 4) |
+| `-o` / `--output` | Output prefix — files are named `<prefix>_<field>_cluster.html`, etc. |
+| `-m` / `--model` | SentenceTransformer model (default: `neuml/pubmedbert-base-embeddings`) |
+| `--clustering` | Enable community-detection clustering and all plot generation |
+| `-min` / `--min_community_size` | Minimum group size to form a cluster (default: `25`) |
+| `-t` / `--threshold` | Cosine similarity threshold for cluster membership (default: `0.75`) |
+
+#### Outputs (per field)
+
+| File | Description |
+|---|---|
+| `<prefix>.pkl` | Saved embeddings and record metadata for reuse |
+| `<prefix>_<field>_cluster.html` | Interactive UMAP scatter plot (Plotly, coloured by cluster) |
+| `<prefix>_<field>_cluster.svg` | Static version of the UMAP plot |
+| `<prefix>_<field>.csv` | All values with cluster assignments and 2D coordinates |
+| `<prefix>_clusters_distribution_<field>.html/png/svg` | Bar chart of cluster sizes |
+| `<prefix>_FIELD_CLUSTER_METRICS.csv` | Silhouette and Davies-Bouldin scores for every field |
+| `<prefix>_ALL_FIELDS.csv` | Combined table across all fields |
+
+#### Tuning tips
+
+- **`-t` (threshold)**: lower values (e.g. `0.65`) produce broader clusters; higher values (e.g. `0.85`) produce tighter, more specific groups.
+- **`-min` (min community size)**: set lower (e.g. `3–5`) when the dataset is small; the default `25` is suited for large collections.
+- **Model choice**: `neuml/pubmedbert-base-embeddings` works well for biological text. For more general content, `sentence-transformers/all-MiniLM-L6-v2` is faster and `sentence-transformers/all-mpnet-base-v2` gives stronger quality. Other biomedical options: `pritamdeka/BioBERT-mnli-snli-scinli-scitail-mednli-stsb`, `FremyCompany/BioLORD-2023-C`, `kamalkraj/BioSimCSE-BioLinkBERT-BASE`.
+
+---
+
+## Data Models (`protopure/prompts/`)
+
+### `extractor.py` — `InformationProteins` / `ProteinPurification`
+
+Core Pydantic schema returned by extraction scripts. Fields:
+
+| Field | Description |
+|---|---|
+| `enzyme_name` | Name of the protein/enzyme |
+| `organism_source` | Source organism |
+| `strain` | Strain of source organism |
+| `expression_strain` | Heterologous expression host |
+| `plasmid` | Expression vector |
+| `molecular_weight` | Reported molecular weight |
+| `medium_name` | Growth medium |
+| `inducer` | Inducer and concentration |
+| `induction_temperature` | Temperature during induction |
+| `lysis_buffer` | Cell lysis buffer composition |
+| `elution_buffer` | Elution buffer for chromatography |
+| `desalting_process` | Post-purification desalting/dialysis |
+
+### `extract_methods.py` — `MethodsSection`
+
+Schema for Methods section extraction:
+
+| Field | Description |
+|---|---|
+| `section_title` | Title of the Methods section |
+| `page_numbers` | Pages where it appears |
+| `full_text` | Complete Methods text |
+| `subsections` | Parsed subsection titles and content |
+
+---
+
+## Replication Scripts
+
+The `jobs/` directory contains shell scripts (some with SLURM `#SBATCH` headers) that run full end-to-end pipelines for each protein family:
+
+| Script | Purpose |
+|---|---|
+| `applications_download_classification_2.sh` | Download + classify papers |
+| `applications_method_extractor_2.sh` | Extract Methods sections |
+| `script_get_purification_applications_2.sh` | Run purification extraction (uses `--batch` for 50% cost saving) |
+| `clustering_grid_search.sh` | Grid search over embedding models and clustering parameters |
+| `clustering_all_data.sh` | Cluster all extraction outputs |
+
+---
+
+## Utility Scripts (`protopure/common/`)
+
+| Script | Description |
+|---|---|
+| `convert_csv_to_json_azo.py` | Convert Azoreductase ground truth CSV → JSON |
+| `convert_csv_to_json_sam.py` | Convert SAM ground truth CSV → JSON |
+| `convert_pdfs_to_json_*.py` | Build metadata JSONs from PDF directories |
+| `get_list_papers_enzymology_sams.py` | Extract enzymology paper list for SAMs |
+| `calculate_tokens.py` | Estimate exact token counts for a JSON using `cl100k_base` tokenizer (useful for API cost estimation) |
+| `check_number_papers.py` | Report statistics on paper collections |
+| `join_final_json.py` | Merge multiple extraction JSONs |
+| `fetch_azo_uniprot.py` | Fetch UniProt IDs for azoreductase PMIDs missing them and update `test_uniprot_id.json` |
+
+---
+
+## Protein Families Covered
+
+| Family | Abbreviation | Notes |
+|---|---|---|
+| Azoreductases | azo | Color-reduction enzymes; includes ground truth CSV |
+| S-Adenosylmethionine-dependent enzymes | SAMs | — |
+| Short-chain dehydrogenases/reductases | SDRs | — |
+| Mycobacterium tuberculosis enzymes | MTB | — |
+| Thermus thermophilus enzymes | TT | — |
+| Escherichia coli proteins | EC | Used mainly as expression host |
+| Heat shock proteins | HSP-70 | — |
+| Small GTPase family | SGTPB | — |
+
+---
+
+## Dependencies
+
+Key packages (see `environment.yml` for exact versions):
+
+| Package | Use |
+|---|---|
+| `openai` | LLM extraction and evaluation |
+| `langchain` / `langchain-openai` | LLM chains and prompt management |
+| `langchain-chroma` / `chromadb` | RAG vector store |
+| `llama-parse` | PDF classification |
+| `sentence-transformers` | Embeddings for clustering |
+| `umap-learn` | Dimensionality reduction |
+| `pydantic` | Structured output schemas |
+| `paperscraper` / `biopython` | Paper download from PubMed |
+| `pymupdf` | PDF text extraction |
+| `spacy` | NER for NLP metrics |
+| `bert-score` / `rouge_score` / `sacrebleu` / `nltk` | Evaluation metrics |
+| `plotly` / `matplotlib` / `seaborn` | Visualization |
+| `pandas` / `scikit-learn` / `scipy` | Data analysis |
+
+---
+
+## Dashboard
+
+An interactive dashboard for exploring extraction results is deployed at:
+
+**[https://huggingface.co/spaces/richiam/ProtoPure](https://huggingface.co/spaces/richiam/ProtoPure)**
+
+It includes:
+- **Extraction Data** — browse all extracted purification conditions per PMID with UniProt metadata
+- **Clustering Explorer** — interactive UMAP plots per field and embedding model with cluster labels and quality metrics
+- **Evaluation Results** — LLM scoring and NLP metrics compared against ground truth for azoreductases and SAMs
+
+The dashboard source is maintained separately in the `llm_dashboard` repository.
+
+---
+
+## Authors
+
+Ricardo Almada Monter
+José Martínez Lomelí
+
+## License
+
+See `LICENSE` for details.

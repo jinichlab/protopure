@@ -1,0 +1,15 @@
+# Publisher text-and-data-mining tokens, read by paperscraper during the
+# download stage (protopure/retrieve/download_from_paperscraper.py -a).
+#
+#   cp api_keys.txt.example api_keys.txt
+#   chmod 600 api_keys.txt
+#
+# api_keys.txt is gitignored. Never commit real tokens.
+#
+# Both are optional: without them the download falls back to open-access
+# sources, and fewer full texts are retrieved.
+#   Wiley    https://onlinelibrary.wiley.com/library-info/resources/text-and-datamining
+#   Elsevier https://dev.elsevier.com/
+
+WILEY_TDM_API_TOKEN=your-wiley-tdm-token-here
+ELSEVIER_TDM_API_KEY=your-elsevier-tdm-key-here
