@@ -183,7 +183,7 @@ else is pinned.
 
 ## API Keys Setup
 
-Templates for both key files are committed; the real files are gitignored.
+Templates are provided in this repository
 
 ```bash
 cp api_keys.txt.example       api_keys.txt        && chmod 600 api_keys.txt

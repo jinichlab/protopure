@@ -223,12 +223,36 @@ def cluster_and_plot_by_field(
         )
 
 
-        reducer = umap.UMAP(
-            n_components=2,
-            random_state=random_state,
-            verbose=True
-        )
-        emb_2d = reducer.fit_transform(emb_f)
+        # UMAP's default spectral initialisation solves for n_components+1
+        # eigenvectors and raises "k >= N" when a field has only a handful of
+        # values (as on the shipped 3-paper test table).  Fall back to a random
+        # init there.  n_neighbors=min(15, n-1) equals UMAP's own default of 15
+        # for any field with >16 values, so corpus-scale runs -- and therefore
+        # the published figures -- are unaffected.
+        if n_samples < 4:
+            # UMAP cannot build a neighbour graph from 2-3 points at all (the
+            # fuzzy simplicial set comes out empty).  Use PCA so the field still
+            # gets a 2-D layout and a CSV instead of aborting the whole run.
+            from sklearn.decomposition import PCA
+            comps = PCA(n_components=min(2, n_samples - 1),
+                        random_state=random_state).fit_transform(emb_f)
+            emb_2d = np.zeros((n_samples, 2), dtype=float)
+            emb_2d[:, :comps.shape[1]] = comps
+            print(f"[LAYOUT] field='{field_name}' has {n_samples} items; "
+                  f"laid out with PCA (UMAP needs >=4).")
+        else:
+            umap_kwargs = dict(
+                n_components=2,
+                n_neighbors=min(15, max(2, n_samples - 1)),
+                random_state=random_state,
+                verbose=True,
+            )
+            if n_samples < 10:
+                umap_kwargs["init"] = "random"
+                print(f"[LAYOUT] field='{field_name}' has {n_samples} items; "
+                      f"UMAP with random init instead of spectral.")
+            reducer = umap.UMAP(**umap_kwargs)
+            emb_2d = reducer.fit_transform(emb_f)
 
         df_out = df_f.copy()
         df_out["x"] = emb_2d[:, 0]

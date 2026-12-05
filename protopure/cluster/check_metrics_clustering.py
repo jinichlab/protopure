@@ -1,3 +1,5 @@
+import os
+import sys
 import pandas as pd
 import glob
 from pathlib import Path
@@ -5,11 +7,27 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
-OUTPUT_DIR = Path("../joint_clustering/join_clustering_grid_second/metrics/")
+# Directory holding one subtree per grid point, each with a
+# *FIELD_CLUSTER_METRICS.csv written by create_clustering_plots.py.
+#
+# NOTE: this helper was last run against the second grid sweep; the grid
+# reported in the manuscript is the third (join_clustering_grid_third,
+# model=kamalkraj__BioSimCSE-BioLinkBERT-BASE / min=2 / t=0.9).  Point
+# PROTOPURE_GRID_DIR at whichever sweep you mean to summarise.
+GRID_DIR = Path(os.environ.get("PROTOPURE_GRID_DIR", "")).expanduser()
+if not GRID_DIR.name:
+    sys.exit("Set PROTOPURE_GRID_DIR to a clustering grid directory "
+             "(it holds */*/*FIELD_CLUSTER_METRICS.csv).")
+if not GRID_DIR.is_dir():
+    sys.exit(f"PROTOPURE_GRID_DIR is not a directory: {GRID_DIR}")
+
+OUTPUT_DIR = Path(os.environ.get("PROTOPURE_GRID_METRICS_DIR",
+                                 str(GRID_DIR / "metrics")))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-metrics_files = glob.glob("../joint_clustering/join_clustering_grid_second/*/*/*FIELD_CLUSTER_METRICS.csv")
-#metrics_files.extend(glob.glob("../joint_clustering/joint_clustering_/join_clustering_grid/*/*/*_FIELD_CLUSTER_METRICS.csv"))
+metrics_files = glob.glob(str(GRID_DIR / "*" / "*" / "*FIELD_CLUSTER_METRICS.csv"))
+if not metrics_files:
+    sys.exit(f"No *FIELD_CLUSTER_METRICS.csv found under {GRID_DIR}")
 
 dfs = []
 

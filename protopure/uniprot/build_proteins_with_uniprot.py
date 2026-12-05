@@ -13,12 +13,19 @@ by map_uniprot_localization.py (None when the record could not be mapped).
 import gzip, json, os, re
 import pandas as pd
 
-DASH = "/data/ralmadamonter/llm_dashboard"
+# See map_uniprot_localization.py for the environment variables; the defaults
+# are unchanged from the run that produced the published results.
+DASH = os.environ.get("PROTOPURE_DASHBOARD", "/data/ralmadamonter/llm_dashboard")
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC  = os.path.join(DASH, "data", "proteins.json.gz")
-MAP  = os.path.join(HERE, "protein_uniprot_localization.csv")
-ANN  = os.path.join(HERE, "uniprot_cache", "uniprot_annotations.tsv.gz")
-OUT  = os.path.join(DASH, "data", "proteins_with_uniprot.json.gz")
+SRC  = os.environ.get("PROTOPURE_PROTEINS_JSON",
+                      os.path.join(DASH, "data", "proteins.json.gz"))
+MAP  = os.environ.get("PROTOPURE_LOCALIZATION_CSV",
+                      os.path.join(HERE, "protein_uniprot_localization.csv"))
+ANN  = os.path.join(os.environ.get("PROTOPURE_UNIPROT_CACHE",
+                                   os.path.join(HERE, "uniprot_cache")),
+                    "uniprot_annotations.tsv.gz")
+OUT  = os.environ.get("PROTOPURE_PROTEINS_WITH_UNIPROT",
+                      os.path.join(DASH, "data", "proteins_with_uniprot.json.gz"))
 
 # fields copied into each record's "uniprot" block
 KEEP = ["uniprot_accession", "uniprot_id", "uniprot_protein_name", "uniprot_gene",
@@ -107,7 +114,9 @@ def main():
         block["ec_class"] = ec_classes(block.get("ec_number"))
         lookup[(str(r["pmid"]), int(r["protein_index"]))] = block
 
-    data = json.load(gzip.open(SRC, "rt"))
+    opener = gzip.open if SRC.endswith(".gz") else open
+    with opener(SRC, "rt") as fh:
+        data = json.load(fh)
     n_rec = n_mapped = n_loc = n_kw = n_cof = 0
     for pmid, entry in data.items():
         for i, p in enumerate(entry.get("proteins", [])):

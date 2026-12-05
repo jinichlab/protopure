@@ -30,15 +30,25 @@ from collections import defaultdict
 import pandas as pd
 import requests
 
-DASH      = "/data/ralmadamonter/llm_dashboard"
-PROTEINS  = os.path.join(DASH, "data", "proteins.json.gz")
-CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uniprot_cache")
+# Paths.  The defaults reproduce the layout the published results were produced
+# with; each can be redirected with an environment variable so the stage can be
+# run on pipeline output on another machine, without writing into the package.
+#   PROTOPURE_PROTEINS_JSON   extraction output, {pmid: {"proteins": [...]}}
+#                             (.json or .json.gz)
+#   PROTOPURE_UNIPROT_CACHE   where the Swiss-Prot dump and indexes live
+#   PROTOPURE_LOCALIZATION_CSV  this stage's output table
+DASH      = os.environ.get("PROTOPURE_DASHBOARD", "/data/ralmadamonter/llm_dashboard")
+HERE      = os.path.dirname(os.path.abspath(__file__))
+PROTEINS  = os.environ.get("PROTOPURE_PROTEINS_JSON",
+                           os.path.join(DASH, "data", "proteins.json.gz"))
+CACHE_DIR = os.environ.get("PROTOPURE_UNIPROT_CACHE",
+                           os.path.join(HERE, "uniprot_cache"))
 SP_TSV    = os.path.join(CACHE_DIR, "swissprot_all.tsv.gz")
 SP_PMIDS  = os.path.join(CACHE_DIR, "swissprot_pmids.tsv.gz")
 SP_INDEX  = os.path.join(CACHE_DIR, "sp_index.pkl")
 PMID_IDX  = os.path.join(CACHE_DIR, "pmid2acc.pkl")
-OUT       = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         "protein_uniprot_localization.csv")
+OUT       = os.environ.get("PROTOPURE_LOCALIZATION_CSV",
+                           os.path.join(HERE, "protein_uniprot_localization.csv"))
 
 SP_FIELDS = ("accession,id,protein_name,gene_names,organism_name,organism_id,"
              "cc_subcellular_location,ft_signal,ft_transmem,ec,length")
@@ -300,7 +310,9 @@ def _agree(SP, rows):
 
 # ─── main ─────────────────────────────────────────────────────────────────────
 def load_records():
-    d = json.load(gzip.open(PROTEINS, "rt"))
+    opener = gzip.open if PROTEINS.endswith(".gz") else open
+    with opener(PROTEINS, "rt") as fh:
+        d = json.load(fh)
     rows = []
     for pmid, v in d.items():
         for i, p in enumerate(v.get("proteins", [])):

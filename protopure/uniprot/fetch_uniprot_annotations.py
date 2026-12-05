@@ -14,8 +14,12 @@ import pandas as pd
 import requests
 
 HERE      = os.path.dirname(os.path.abspath(__file__))
-MAP_CSV   = os.path.join(HERE, "protein_uniprot_localization.csv")
-CACHE_DIR = os.path.join(HERE, "uniprot_cache")
+# See map_uniprot_localization.py for the environment variables; the defaults
+# are unchanged from the run that produced the published results.
+MAP_CSV   = os.environ.get("PROTOPURE_LOCALIZATION_CSV",
+                           os.path.join(HERE, "protein_uniprot_localization.csv"))
+CACHE_DIR = os.environ.get("PROTOPURE_UNIPROT_CACHE",
+                           os.path.join(HERE, "uniprot_cache"))
 OUT       = os.path.join(CACHE_DIR, "uniprot_annotations.tsv.gz")
 
 FIELDS = ",".join([
