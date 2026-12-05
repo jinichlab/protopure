@@ -29,7 +29,7 @@ plt.savefig("proteins_extracted.svg", dpi=300)
 
 #PubmedID referenced by Uniprot ID
 
-dfs = [pd.read_csv(csv, sep="\t", compression="infer") for csv in glob.glob("../uniprot_tables/*.tsv.gz")]
+dfs = [pd.read_csv(csv, sep="\t", compression="infer") for csv in glob.glob("../data/uniprot/*.tsv.gz")]
 dfs.append(pd.read_csv("/home/ralmadamonter/Desktop/methods_llm/SMAD/idmapping_2024_09_19.tsv", sep="\t"))
 df = pd.concat(dfs, ignore_index=True)
 print(df.columns)

@@ -100,7 +100,11 @@ protopure/
 │   ├── grid/                         # embedding-model grid search
 │   └── corpus/                       # corpus-scale figures
 ├── run_pipeline_extraction.sh        # <- START HERE: the whole pipeline, one command
-├── replication/                      # Slurm scripts for the runs reported in the paper
+├── replication/                      # one script per result set, each end-to-end
+│   ├── azo/run_azo.sh                # azoreductase benchmark
+│   ├── sams/run_sams.sh              # SAM-enzyme benchmark
+│   ├── applications/                 # 3 protein families + 3 proteomes
+│   └── clustering/run_clustering.sh  # encoder grid search + final clustering
 ├── data/
 │   ├── ground_truth/                 # curated gold-standard records
 │   ├── corpus/                       # per-collection PMID manifests
@@ -587,15 +591,65 @@ Schema for Methods section extraction:
 
 ## Replication Scripts
 
-The `replication/` directory contains shell scripts (some with SLURM `#SBATCH` headers) that run full end-to-end pipelines for each protein family:
+`replication/` holds four scripts. Each reproduces one set of the paper's
+results from beginning to end, and each is resumable: re-running skips any
+stage whose output already exists, so an interrupted run re-pays only for the
+remainder. See `replication/README.md` for the full details.
 
-| Script | Purpose |
-|---|---|
-| `applications_download_classification_2.sh` | Download + classify papers |
-| `applications_method_extractor_2.sh` | Extract Methods sections |
-| `script_get_purification_applications_2.sh` | Run purification extraction (uses `--batch` for 50% cost saving) |
-| `clustering_grid_search.sh` | Grid search over embedding models and clustering parameters |
-| `clustering_all_data.sh` | Cluster all extraction outputs |
+| Script | Reproduces | API cost |
+|---|---|---|
+| `azo/run_azo.sh` | Azoreductase benchmark: 31 PDFs, 28 curated (44 protein records), 3 models x {no RAG, RAG}, LLM-judge scoring, figures | moderate |
+| `sams/run_sams.sh` | SAM-enzyme benchmark: same shape, 292-paper corpus, 43 curated (59 protein records) | moderate |
+| `applications/run_applications.sh` | The six application corpora: 3 protein families + 3 proteomes | **large** |
+| `clustering/run_clustering.sh` | Encoder grid search (14 models x 5 x 5 = 350 runs) + the final clustering reported in the paper | none (GPU time) |
+
+Check any of them without running or spending anything first:
+
+```bash
+PROTOPURE_DRYRUN=1 bash replication/azo/run_azo.sh
+```
+
+That verifies the environment, prints every command in order, lists which
+inputs are present or missing and which stages are already complete, and exits
+non-zero if anything needed is absent -- without touching the filesystem.
+
+```bash
+export ENTREZ_EMAIL="you@example.edu"
+
+bash replication/azo/run_azo.sh
+bash replication/sams/run_sams.sh
+bash replication/applications/run_applications.sh              # all six
+bash replication/applications/run_applications.sh sdrs hsp_70  # a subset
+bash replication/clustering/run_clustering.sh final            # just the reported run
+```
+
+The six application targets are declared in
+`replication/applications/targets.tsv` -- add a row to add a corpus:
+
+| Target | Kind | Selection |
+|---|---|---|
+| `sdrs` | protein family | InterPro IPR002347, short-chain dehydrogenase/reductase |
+| `sgtpb` | protein family | InterPro IPR005225, small GTP-binding domain |
+| `hsp_70` | protein family | InterPro IPR013126, heat shock protein 70 |
+| `mtubercolosis` | proteome | UniProt UP000001584, *M. tuberculosis* |
+| `thermus_thermophilus` | proteome | UniProt UP000000532, *T. thermophilus* |
+| `escherichia_coli` | proteome | UniProt UP000000625, *E. coli* |
+
+These scripts carry no `#SBATCH` headers; on a cluster, wrap whichever you want:
+
+```bash
+sbatch --job-name=protopure --cpus-per-task=10 --mem=30G --gpus=1 \
+       --wrap="bash replication/clustering/run_clustering.sh"
+```
+
+### Inputs that do not ship
+
+Article text cannot be redistributed, so the azoreductase and SAM PDFs are
+absent; place them in `$PROTOPURE_PDFS/azo_reductases/` and
+`$PROTOPURE_PDFS/sams/` as `<pmid>.pdf`. The application corpora are downloaded
+by stage 1 of `run_applications.sh`. `reproducibility/input_checksums.csv`
+records the SHA-256 of every extracted input, so a reconstruction can be proven
+byte-identical to the one behind the paper.
 
 ---
 

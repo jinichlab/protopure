@@ -1,0 +1,33 @@
+# generated output -- the record of these is the Zenodo deposit
+*.svg
+*.png
+*.html
+*.pkl
+*.npz
+outputs/
+submission_data/
+figures/
+slurm_logs/
+*.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# never commit article text again
+**/extracted_methods_*.json
+**/df_classification_llama_cloud_*.json
+**/methods_*/
+# secrets -- the .example templates are the only ones that may be committed
+.env
+*_api_key
+api_keys*.txt
+!api_keys*.txt.example
+api_key*.txt
+!api_key*.txt.example
+.zenodo_token*
+.entrez_api_key
+
+# editor leftovers
+*.swp
+*.swo
+*~
+.DS_Store

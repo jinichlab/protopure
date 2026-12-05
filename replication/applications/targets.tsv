@@ -1,0 +1,10 @@
+# The six application corpora of the paper: three protein families (selected by
+# InterPro domain) and three proteomes (selected by UniProt proteome ID).
+#
+# name                  kind       uniprot_table                   published_manifest
+sdrs                    family     uniprot_IPR002347.tsv.gz        -
+sgtpb                   family     uniprot_IPR005225.tsv.gz        sgtpb_pdfs_filtered.json
+hsp_70                  family     uniprot_IPR013126.tsv.gz        hsp_70_pdfs_filtered.json
+mtubercolosis           proteome   uniprot_UP000001584.tsv.gz      mtubercolosis_pdfs.json
+thermus_thermophilus    proteome   UP000000532_reviewed.tsv.gz     thermus_thermophilus_pdfs_filtered.json
+escherichia_coli        proteome   UP000000625_reviewed.tsv.gz     escherichia_coli_pdfs_filtered.json
