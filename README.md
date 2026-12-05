@@ -6,12 +6,12 @@ A pipeline for automated extraction of protein purification conditions from scie
 
 ## Quick Start — Run the Full Pipeline
 
-`jobs/run_pipeline_extraction.sh` runs the entire pipeline from a UniProt table to structured purification data. Choose `rag` or `norag` extraction mode.
+`run_pipeline_extraction.sh` runs the entire pipeline from a UniProt table to structured purification data. Choose `rag` or `norag` extraction mode.
 
 ```bash
 conda activate llm_extractor_enviroment
 
-bash jobs/run_pipeline_extraction.sh \
+bash run_pipeline_extraction.sh \
   -s protopure/ \
   -u data/uniprot/your_table.tsv.gz \
   -a api_keys.txt \
@@ -99,7 +99,8 @@ protopure/
 │   ├── benchmark/                    # extraction quality, LLM judge, BERTScore
 │   ├── grid/                         # embedding-model grid search
 │   └── corpus/                       # corpus-scale figures
-├── jobs/                             # Slurm submitters and replication scripts
+├── run_pipeline_extraction.sh        # <- START HERE: the whole pipeline, one command
+├── replication/                      # Slurm scripts for the runs reported in the paper
 ├── data/
 │   ├── ground_truth/                 # curated gold-standard records
 │   ├── corpus/                       # per-collection PMID manifests
@@ -117,14 +118,82 @@ Generated output (`outputs/`, `pdfs/`, `vectorstores/`, figures) is excluded fro
 
 ## Installation
 
+**Prerequisites:** Linux x86-64, and conda (Miniforge, Miniconda or Anaconda).
+The environment pins Python 3.11.
+
 ```bash
+git clone https://github.com/jinichlab/protopure.git
+cd protopure
+
 conda env create -f environment.yml
 conda activate llm_extractor_enviroment
 ```
 
+`mamba env create -f environment.yml` does the same thing considerably faster if
+you have it.
+
+
+### Post-install steps
+
+Two downloads are not part of the conda environment. The NLP metrics stage
+(`protopure/common/get_metrics_nlp.py`) needs them, and nothing else does:
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+NLTK's `punkt`, `punkt_tab`, `wordnet` and `omw-1.4` corpora are fetched
+automatically on first use, so no action is needed unless the compute nodes have
+no outbound network — in that case pre-fetch them on a login node with
+`python -c "import nltk; [nltk.download(p) for p in ('punkt','punkt_tab','wordnet','omw-1.4')]"`.
+
+### Verify the install
+
+```bash
+python -c "import openai, paperscraper, llama_parse, sentence_transformers, umap, sklearn, plotly; print('ok')"
+```
+
+PyTorch arrives as a dependency of `sentence-transformers`; pip resolves it to a
+CUDA build on a GPU host. The embedding stage runs on CPU but is roughly an order
+of magnitude slower.
+
+### If the environment will not solve
+
+`environment.yml` is a full `conda env export`, so its conda packages carry
+exact build strings and will only resolve on **linux-64**. On another platform,
+install the pip layer into a bare environment instead:
+
+```bash
+conda create -n protopure python=3.11 -y && conda activate protopure
+python - <<'EOF' > requirements.txt
+import yaml
+env = yaml.safe_load(open("environment.yml"))
+pip = next(d["pip"] for d in env["dependencies"] if isinstance(d, dict))
+print("\n".join(pip))
+EOF
+pip install -r requirements.txt
+```
+
+Nine pip entries are unpinned — `sentence-transformers`, `umap-learn`,
+`scikit-learn`, `bert-score`, `rouge-score`, `sacrebleu`, `spacy`, `nltk` and
+`llama-parse` — so a fresh install picks up current releases of those. Everything
+else is pinned.
+
 ---
 
 ## API Keys Setup
+
+Templates for both key files are committed; the real files are gitignored.
+
+```bash
+cp api_keys.txt.example       api_keys.txt        && chmod 600 api_keys.txt
+cp api_keys_llama.txt.example api_keys_llama.txt  && chmod 600 api_keys_llama.txt
+export OPENAI_API_KEY=...
+```
+
+`API_KEYS.md` summarises which stage needs which credential. Note the two files
+have different formats: `api_keys.txt` is `KEY=value` lines, while
+`api_keys_llama.txt` is the bare token on a single line.
 
 Three API keys are required before running the pipeline.
 
@@ -518,7 +587,7 @@ Schema for Methods section extraction:
 
 ## Replication Scripts
 
-The `jobs/` directory contains shell scripts (some with SLURM `#SBATCH` headers) that run full end-to-end pipelines for each protein family:
+The `replication/` directory contains shell scripts (some with SLURM `#SBATCH` headers) that run full end-to-end pipelines for each protein family:
 
 | Script | Purpose |
 |---|---|
