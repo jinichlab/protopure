@@ -1,0 +1,1059 @@
+{
+  "779558": {
+    "proteins": [
+      {
+        "enzyme_name": "Gcd10p\u2013Gcd14p complex (tRNA(1-methyladenosine) methyltransferase",
+        "organism_source": "Saccharomyces cerevisiae",
+        "strain": "yJA146 (gcd10\u0394 hcIMT4), yJA203 (gcd14\u0394 hcIMT4), yJA212, yJA213, F516 (gcd14\u20132)",
+        "expression_strain": "S. cerevisiae",
+        "plasmid": "pJA148 (GCD14Flag), pJA149 (gcd14\u20133Flag), pJA151 (hcGCD14Flag), pLPYGCD10HisFlag",
+        "molecular_weight": "200 kDa",
+        "medium_name": "Yeast Extract Peptone Dextrose (YPD) or Synthetic Complete (SC) medium lacking uracil",
+        "inducer": "Constitutive expression in yeast from plasmids",
+        "induction_temperature": null,
+        "lysis_buffer": "TBSC buffer: 2 mM Tris pH 7.5, 14 mM NaCl, 0.5 mM DTT, protease inhibitors",
+        "elution_buffer": "TBSC + 10% glycerol + 100 \u03bcg/mL Flag peptide",
+        "desalting_process": "SB-6 (20 mM Tris pH 7.5, 50 mM NaCl, 0.5 mM EDTA, 1.0 mM DTT, 10% glycerol)",
+        "source_key": "779558"
+      }
+    ]
+  },
+  "5336895": {
+    "proteins": [
+      {
+        "enzyme_name": "Porcine deltacoronavirus (SUMO-PDCoV Mpr)",
+        "organism_source": "Deltacoronavirus",
+        "strain": null,
+        "expression_strain": "Escherichia coli strain BL21 (DE3)",
+        "plasmid": "pET-28b_SUMO",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": "linear gradient from 2.5 to 500 mM NaCl (20 mM Tris-HCl pH 8.0)",
+        "elution_buffer": null,
+        "desalting_process": "linear gradient from 2.5 to 500 mM NaCl (20 mM Tris-HCl pH 8.0)",
+        "source_key": "5336895"
+      }
+    ]
+  },
+  "11836534": {
+    "proteins": [
+      {
+        "enzyme_name": "Dnmt3b2",
+        "organism_source": "Mus musculus",
+        "strain": "BL21 (DE3)",
+        "expression_strain": "Escherichia coli",
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": "LB",
+        "inducer": "IPTG 3h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "11836534"
+      }
+    ]
+  },
+  "11847284": {
+    "proteins": [
+      {
+        "enzyme_name": "human protein isoaspartyl methyltransferase (HPIMT)",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "Escherichia coli (BL21)",
+        "plasmid": "pET21",
+        "molecular_weight": null,
+        "medium_name": "LB Medium",
+        "inducer": "isopropyl-D-thiogalactoside (IPTG)",
+        "induction_temperature": "4 h at 37\u00b0C",
+        "lysis_buffer": "50-mM Tris HCl at pH 8.0, 1-mM EDTA, 100-mM NaCl, 1-mM DTT, 1-mM benzamidine hydrochloride, 1-mM PMSF, and 1 \u03bcg/mL each of leupeptin and bestatin hydrochloride",
+        "elution_buffer": "Q-sepharose Column",
+        "desalting_process": null,
+        "source_key": "11847284"
+      }
+    ]
+  },
+  "12403464": {
+    "proteins": [
+      {
+        "enzyme_name": "Trm8",
+        "organism_source": "Saccharomyces cerevisiae",
+        "strain": null,
+        "expression_strain": "E. coli BL21 Codon Plus (DE3)",
+        "plasmid": "His-MBP-3C",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "IPTG at 0.8mM OD600 0.6",
+        "induction_temperature": "4h at 32C",
+        "lysis_buffer": "50 mM Tris, pH 7.5, 5mM b-mercaptoethanol, 10% glycerol",
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "12403464"
+      },
+      {
+        "enzyme_name": "Trm82",
+        "organism_source": "Saccharomyces cerevisiae",
+        "strain": null,
+        "expression_strain": "E. coli BL21 Codon Plus (DE3)",
+        "plasmid": "His-MBP-3C",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "IPTG at 0.8 mM OD600 0.6",
+        "induction_temperature": "4h at 32C",
+        "lysis_buffer": "50 mM Tris, pH 7.5, 5mM b-mercaptoethanol, 10% glycerol",
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "12403464"
+      }
+    ]
+  },
+  "12917423": {
+    "proteins": [
+      {
+        "enzyme_name": "SARS coronavirus NTPase/helicase",
+        "organism_source": "Severe Acute Respiratory Syndrome coronavirus (SARS-CoV)",
+        "strain": "HKU 39487",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pHelA12",
+        "molecular_weight": null,
+        "medium_name": "LB broth supplemented with kanamycin (50 \u03bcg/ml)",
+        "inducer": "isopropyl-1-thio-\u03b2-d-galactopyranoside (0.5 mm)",
+        "induction_temperature": "25 \u00b0C for 6 h",
+        "lysis_buffer": "25 mm Tris-HCl, pH 6.8, 20 mm imidazole, 0.5 m NaCl, 0.1% Triton X-100, protease inhibitors (Complete, Roche Applied Science), 1 g of wet cell pellet/5 ml of buffer",
+        "elution_buffer": "25 mm Tris-HCl, pH 6.8, 250 mm imidazole, 0.5 m NaCl",
+        "desalting_process": "20 mm Tris-HCl, pH 6.8, 5 mm \u03b2-mercaptoethanol (\u03b2-ME), 10% glycerol",
+        "source_key": "12917423"
+      }
+    ]
+  },
+  "15247431": {
+    "proteins": [
+      {
+        "enzyme_name": "MnmC (formerly YfcK)",
+        "organism_source": "Escherichia coli",
+        "strain": "K12",
+        "expression_strain": "E. coli BL21(DE3)",
+        "plasmid": "pET28a (N-terminal His-tag)",
+        "molecular_weight": "Theoretical 76.6 kDa; observed ~78 kDa (SDS\u2013PAGE)",
+        "medium_name": "Luria broth + kanamycin (30 \u00b5g/ml)",
+        "inducer": "OD\u2086\u2086\u2080 ~0.7, induced with 1 mM IPTG, 3 h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "Buffer A: 50 mM Tris-HCl pH 8.0, 200 mM KCl, 10 mM MgCl\u2082, 10% glycerol",
+        "elution_buffer": "Imidazole gradient (0.05\u20130.5 M) for Ni\u00b2\u207a step; KCl gradient (0\u20130.5 M) for Resource Q",
+        "desalting_process": "Dialysis against Buffer B: 50 mM Tris-HCl pH 8.0, 10 mM MgCl\u2082, 10% glycerol",
+        "source_key": "15247431"
+      }
+    ]
+  },
+  "16946471": {
+    "proteins": [
+      {
+        "enzyme_name": "PhzM",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET-15b ",
+        "molecular_weight": null,
+        "medium_name": "TB Medium",
+        "inducer": "1\u2005mM isopropyl \u03b2-d-thiogalactoside (IPTG)",
+        "induction_temperature": "3\u2005h at 310\u2005K",
+        "lysis_buffer": "N/A used a fluidizer.",
+        "elution_buffer": "200\u2005mM imidazole",
+        "desalting_process": "dialyzed against 50\u2005mM Tris\u2013HCl pH 8.0 and 150\u2005mM NaCl and concentrated",
+        "source_key": "16946471"
+      }
+    ]
+  },
+  "18367445": {
+    "proteins": [
+      {
+        "enzyme_name": "DHFR-TS (dihydrofolate reductase\u2013thymidylate synthase)",
+        "organism_source": null,
+        "strain": null,
+        "expression_strain": "E. coli XL1-Blue",
+        "plasmid": "pTrcHisA (N-terminal His-tag fusion)",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mM IPTG for 3 h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": "0.05\u20130.5 M imidazole gradient",
+        "desalting_process": null,
+        "source_key": "18367445"
+      }
+    ]
+  },
+  "18757072": {
+    "proteins": [
+      {
+        "enzyme_name": "NS5 (Nonstructural protein 5)",
+        "organism_source": "Yellow Fever Virus",
+        "strain": "17D vaccine strain",
+        "expression_strain": "HEK 293T cells",
+        "plasmid": "Mammalian: pIRES/GFP vector with 6\u00d7His-tagged NS5, Bacterial: pQE-30 N-terminal 6\u00d7His tag vector",
+        "molecular_weight": "100 kDa",
+        "medium_name": "DMEM",
+        "inducer": "10% FBS and 1X Penicillin-Streptomycin solution",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "50mM NaH2PO4, 2H2O; 300mM NaCl; 10mM Imidazole; 0.05% Tween-20; 1% NP-40, pH 8.0, with protease and phosphatase inhibitors",
+        "elution_buffer": "50mM NaH2PO4, 2H2O; 300mM NaCl; 250mM Imidazole; 0.05% Tween-20; ph 8.0",
+        "desalting_process": null,
+        "source_key": "18757072"
+      }
+    ]
+  },
+  "18982304": {
+    "proteins": [
+      {
+        "enzyme_name": "Trm5",
+        "organism_source": "Saccharomyces cerevisiae",
+        "strain": "Saccharomyces cerevisiae GST-ORF library",
+        "expression_strain": "yeast Saccharomyces cerevisiae",
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "Addition of Copper Sulfate",
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "18982304"
+      }
+    ]
+  },
+  "19710136": {
+    "proteins": [
+      {
+        "enzyme_name": "VSV polymerase.",
+        "organism_source": "Spodoptera frugiperda",
+        "strain": "No mentioned",
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "19710136"
+      }
+    ]
+  },
+  "19717466": {
+    "proteins": [
+      {
+        "enzyme_name": "TYW2",
+        "organism_source": "Methanococcus jannaschii",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET28a",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "19717466"
+      },
+      {
+        "enzyme_name": "TYW2",
+        "organism_source": "yrococcus horikoshii",
+        "strain": "CodonPlus(DE3)-RIL cells",
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET28a",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "19717466"
+      }
+    ]
+  },
+  "20424163": {
+    "proteins": [
+      {
+        "enzyme_name": "Human PIMT",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "Escherichia coli BL21 (DE3)",
+        "plasmid": "pGEX-6P-1",
+        "molecular_weight": "Around 50",
+        "medium_name": null,
+        "inducer": "0.1 mm isopropyl 1-thio-\u03b2-d-galactopyranoside",
+        "induction_temperature": "3-h growth at 30 \u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": "10 mm glutathione in 50 mm Tris-HCl, pH 8.5",
+        "desalting_process": null,
+        "source_key": "20424163"
+      }
+    ]
+  },
+  "21045305": {
+    "proteins": [
+      {
+        "enzyme_name": "TehB (S-adenosyl-L-methionine-dependent methyltransferase)",
+        "organism_source": "Escherichia coli MG1655",
+        "strain": "MG1655",
+        "expression_strain": "E. coli BL21 (DE3) pLysS",
+        "plasmid": "pEHis/TEV vector (N-terminal His\u2086 tag + TEV protease site)",
+        "molecular_weight": null,
+        "medium_name": "LB medium with 34 \u03bcg/mL kanamycin",
+        "inducer": "OD600 = 0.8, 1\u202fmM IPTG, 4h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "PBS + 0.1\u202fmg/mL Pefabloc SC, 20\u202fU/mL DNase, 1\u202fmM MgCl2",
+        "elution_buffer": "500\u202fmM imidazole in PBS (elution from HisTrap)",
+        "desalting_process": "Dialysis overnight into gel filtration buffer, final gel filtration buffer (without DTT/EDTA) used for SEC and storage",
+        "source_key": "21045305"
+      }
+    ]
+  },
+  "21785141": {
+    "proteins": [
+      {
+        "enzyme_name": "Fibrillarin 2 (AtFib2)",
+        "organism_source": "Arabidopsis thaliana",
+        "strain": null,
+        "expression_strain": "Escherichia coli BL21",
+        "plasmid": "PGEX-KG",
+        "molecular_weight": "36 kDa",
+        "medium_name": null,
+        "inducer": "1 mM IPTG 4h",
+        "induction_temperature": "20 \u00b0C (Room temp)",
+        "lysis_buffer": null,
+        "elution_buffer": "Dialysis against Milli-Q water",
+        "desalting_process": null,
+        "source_key": "21785141"
+      }
+    ]
+  },
+  "21823666": {
+    "proteins": [
+      {
+        "enzyme_name": "Nicotinamide N-methyltransferase (NNMT)",
+        "organism_source": null,
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "21823666"
+      }
+    ]
+  },
+  "21884704": {
+    "proteins": [
+      {
+        "enzyme_name": "N-terminal His6-tagged MycE",
+        "organism_source": "Micromonospora griseorubida",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET28b-mycE",
+        "molecular_weight": "210 kDa",
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": "gel filtration chromatography",
+        "source_key": "21884704"
+      }
+    ]
+  },
+  "22095282": {
+    "proteins": [
+      {
+        "enzyme_name": "PRMT1 (Protein Arginine Methyltransferase 1)",
+        "organism_source": "Homo sapiens (human)",
+        "strain": null,
+        "expression_strain": "HEK293T cells",
+        "plasmid": "pCMV2-FLAG-PRMT1",
+        "molecular_weight": null,
+        "medium_name": "DMEM + 10% FBS",
+        "inducer": "Transfection with calcium phosphate or Lipofectamine",
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22095282"
+      },
+      {
+        "enzyme_name": "PRMT1",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E. coli",
+        "plasmid": "pGEX-PRMT1",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22095282"
+      },
+      {
+        "enzyme_name": "ASK1 (Apoptosis Signal-Regulating Kinase 1)",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "HEK293T cells",
+        "plasmid": "Myc-, HA-, or Flag-tagged ASK1 constructs",
+        "molecular_weight": null,
+        "medium_name": "DMEM + 10% FBS",
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22095282"
+      },
+      {
+        "enzyme_name": "ASK1 (Apoptosis Signal-Regulating Kinase 1)",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E. coli",
+        "plasmid": "pGEX4T-1-ASK1",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22095282"
+      },
+      {
+        "enzyme_name": "ASK1 (Apoptosis Signal-Regulating Kinase 1)",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E. coli",
+        "plasmid": "pET-28a-ASK1",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22095282"
+      }
+    ]
+  },
+  "22156523": {
+    "proteins": [
+      {
+        "enzyme_name": "Ectodomain of Envelope (E) proteins (JEV E, WNV E, SLEV E)",
+        "organism_source": "JEV (Japanese Encephalitis Virus), WNV (West Nile Virus), SLEV (St. Louis Encephalitis Virus)",
+        "strain": "SA-14-14-2",
+        "expression_strain": "E. coli BL21(DE3) (RIL)",
+        "plasmid": "pET21a",
+        "molecular_weight": "20 kDa",
+        "medium_name": "LB ",
+        "inducer": "Induced at OD400 = 0.8 with 1 mM IPTG",
+        "induction_temperature": null,
+        "lysis_buffer": "50 mM Tris [pH 8.0], 1% Triton X-100, 100 mM NaCl, 10 mM DTT)",
+        "elution_buffer": "400 mM NDSB-201, 100 mM Tris (pH 8.0), 0.5 mM oxidized glutathione, 5 mM reduced glutathione",
+        "desalting_process": "Yes \u2013 into oxidative refolding buffer (dropwise dilution into 1 L refolding buffer)",
+        "source_key": "22156523"
+      }
+    ]
+  },
+  "22829772": {
+    "proteins": [
+      {
+        "enzyme_name": "henn-1",
+        "organism_source": "C. elegans",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "22829772"
+      }
+    ]
+  },
+  "24626631": {
+    "proteins": [
+      {
+        "enzyme_name": "METTL23",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E. coli",
+        "plasmid": "mettl23-pET21a",
+        "molecular_weight": null,
+        "medium_name": "100 \u00b5g/ml ampicillin",
+        "inducer": "0.1 mm IPTG at an OD600 \u223c1",
+        "induction_temperature": "20\u00b0C for 14 h",
+        "lysis_buffer": "RIPA buffer",
+        "elution_buffer": "50 mm Tris\u2013HCl buffer, pH 8.0, containing 100 mm NaCl",
+        "desalting_process": null,
+        "source_key": "24626631"
+      }
+    ]
+  },
+  "25133732": {
+    "proteins": [
+      {
+        "enzyme_name": "Coffea arabica xanthosine methyltransferase (CaXMT)",
+        "organism_source": "Coffea arabica",
+        "strain": null,
+        "expression_strain": "E. coli Rosetta (BL21, DE3)",
+        "plasmid": "pMD18-T, pGEX-4t-2 ",
+        "molecular_weight": "41.8 kDa",
+        "medium_name": "Luria Broth containing 0.1 mg/mL ampicillin",
+        "inducer": "25 \u00b5L of 0.5 M isopropyl-\u03b2-D-thinogalactoside",
+        "induction_temperature": "4 h at 30\u00b0C",
+        "lysis_buffer": "50 mM Tris-HCl (pH 8.0), 1 mM EDTA and 5 mM dithiothreitol (DTT)",
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "25133732"
+      },
+      {
+        "enzyme_name": "Camellia sinensis caffeine synthase (TCS)",
+        "organism_source": "Camellia sinensis",
+        "strain": null,
+        "expression_strain": "E. coli Rosetta (BL21, DE3)",
+        "plasmid": "pMD18-T, pGEX-4t-2 ",
+        "molecular_weight": "41.3 kDa",
+        "medium_name": "Luria Broth containing 0.1 mg/mL ampicillin",
+        "inducer": "25 \u00b5L of 0.5 M isopropyl-\u03b2-D-thinogalactoside",
+        "induction_temperature": "4 h at 30\u00b0C",
+        "lysis_buffer": "50 mM Tris-HCl (pH 8.0), 1 mM EDTA and 5 mM dithiothreitol (DTT)",
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "25133732"
+      }
+    ]
+  },
+  "25737013": {
+    "proteins": [
+      {
+        "enzyme_name": "PRMT9 (Protein Arginine Methyltransferase 9)",
+        "organism_source": "Homo sapiens",
+        "strain": "HEK293 cells",
+        "expression_strain": "Baculovirus",
+        "plasmid": "pGEX-6p-1 vector and pEGFP-C1 vector",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": "50 mM Tris-HCl (pH 7.5), 125 mM NaCl, 5% glycerol, 0.2% NP-40, 1.5 mM MgCl2, 25 mM NaF, 1 mM Na3VO4 and protease inhibitors",
+        "elution_buffer": "50 \u03bcg TEV protease (4\u00b0 C, overnight)",
+        "desalting_process": null,
+        "source_key": "25737013"
+      }
+    ]
+  },
+  "26160102": {
+    "proteins": [
+      {
+        "enzyme_name": "NSUN6",
+        "organism_source": "Homo sapiens",
+        "strain": "(DE3) Rosetta pLysS",
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pQE80 derivative",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "IPTG 16h",
+        "induction_temperature": "overnight at 18 \u00b0C",
+        "lysis_buffer": "30 mM KPi pH 7.0, 300 mM KCl, 10% (v/v) glycerol, 10 mM imidazole, 0.1 mM dithiothreitol [DTT]",
+        "elution_buffer": "30 mM KPi pH 7.0, 300 mM KCl, 10% (v/v) glycerol, 10 mM imidazole, 0.1 mM dithiothreitol [DTT], for second purification 20 mM KPi pH 7.0, 200 mM KCl, 10% [v/v] glycerol, 2 mM \u03b2-mercaptoethanol with 10mM maltose",
+        "desalting_process": "20 mM KPi pH 7.0, 200 mM KCl, 10% [v/v] glycerol, 2 mM \u03b2-mercaptoethanol",
+        "source_key": "26160102"
+      }
+    ]
+  },
+  "26470919": {
+    "proteins": [
+      {
+        "enzyme_name": "m1A58 MTase",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E. coli BL21(DE)3",
+        "plasmid": "pET17b-6HisTrm6-Trm61",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mM isopropyl-\u03b2-D-thiogalactoside at an OD600 of 0.6",
+        "induction_temperature": "3 h at 37 \u00b0C",
+        "lysis_buffer": "50 mM Hepes (pH 7.5), 500 mM NaCl, 30 mM imidazole and 5 mM \u03b2-mercaptoethanol",
+        "elution_buffer": "50 mM Hepes (pH 7.5), 500 mM NaCl, 5 mM \u03b2-mercaptoethanol 30\u2013400 mM imidazole gradient",
+        "desalting_process": "50 mM Hepes (pH 7.5), 150 mM NaCl and 1 mM tris(2-carboxyethyl)phosphine",
+        "source_key": "26470919"
+      }
+    ]
+  },
+  "26529540": {
+    "proteins": [
+      {
+        "enzyme_name": "Arginine Methyltransferase 8",
+        "organism_source": "Homo sapiens",
+        "strain": "BL21-(DE3)-RIPL cells",
+        "expression_strain": "Escherichia coli BL21-(DE3)-RIPL",
+        "plasmid": "pET-21",
+        "molecular_weight": "No mentioned ",
+        "medium_name": " ",
+        "inducer": "0.5 mM IPTG at an OD600 of 0.6",
+        "induction_temperature": "overnight at 18 \u00b0C",
+        "lysis_buffer": "cold lysis buffer [50 mM HEPES (pH 7.4) and 100 mM sodium chloride] with 20 mM imidazole and lysed by sonication followed by centrifugation.",
+        "elution_buffer": " ",
+        "desalting_process": null,
+        "source_key": "26529540"
+      }
+    ]
+  },
+  "27252733": {
+    "proteins": [
+      {
+        "enzyme_name": "Bergaptol O-Methyltransferase",
+        "organism_source": "Peucedanum praeruptorum",
+        "strain": null,
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET28a",
+        "molecular_weight": "39 kDa ",
+        "medium_name": "LB, Luria\u2013Bertani, with 50 mg/L kanamycin",
+        "inducer": "1 mM isopropyl \u03b2-D-1-thiogalactopyranoside (IPTG) OD600 of 0.6\u20130.8",
+        "induction_temperature": "16 h at 16\u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": " ",
+        "desalting_process": null,
+        "source_key": "27252733"
+      }
+    ]
+  },
+  "27387499": {
+    "proteins": [
+      {
+        "enzyme_name": "PRMT1 (HsPRMT1)",
+        "organism_source": "Human",
+        "strain": null,
+        "expression_strain": "Escherichia coli BL21(DE3)",
+        "plasmid": "pET28b",
+        "molecular_weight": "40.6 kDa",
+        "medium_name": "LB media containing kanamycin at 37 \u00b0C to an OD600 of \u223c0.6",
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "27387499"
+      },
+      {
+        "enzyme_name": "Rat PRMT1 (RnPRMT1)",
+        "organism_source": "Rattus norvegicu",
+        "strain": null,
+        "expression_strain": "Escherichia coli BL21(DE3)",
+        "plasmid": "pET28b(+)",
+        "molecular_weight": null,
+        "medium_name": "LB media containing kanamycin at 37 \u00b0C to an OD600 of \u223c0.6",
+        "inducer": null,
+        "induction_temperature": "Nit entioned",
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "27387499"
+      },
+      {
+        "enzyme_name": "TbPRMT7",
+        "organism_source": "Trypanosoma brucei",
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mm isopropyl \u03b2-d-thiogalactoside (GoldBio)",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "EmulsiFlex cell homogenizer (Avestin) in 50 mm HEPES (pH 8.0), 300 mm NaCl, 0.5 mm phenylmethylsulfonyl fluoride",
+        "elution_buffer": "50\u2013500 mm imidazole-HCl (pH 8.0) gradient",
+        "desalting_process": "50 mm HEPES (pH 8.0), 1 mm DTT, and 15% glycerol (v/v).",
+        "source_key": "27387499"
+      },
+      {
+        "enzyme_name": "GST-PRMT9 wild-type",
+        "organism_source": "Human",
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mm isopropyl \u03b2-d-thiogalactoside (GoldBio)",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "EmulsiFlex cell homogenizer (Avestin) in 50 mm HEPES (pH 8.0), 300 mm NaCl, 0.5 mm phenylmethylsulfonyl fluoride",
+        "elution_buffer": "50\u2013500 mm imidazole-HCl (pH 8.0) gradient",
+        "desalting_process": "50 mm HEPES (pH 8.0), 1 mm DTT, and 15% glycerol (v/v).",
+        "source_key": "27387499"
+      },
+      {
+        "enzyme_name": "GST-PRMT9 C431H",
+        "organism_source": "Human",
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mm isopropyl \u03b2-d-thiogalactoside (GoldBio)",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "EmulsiFlex cell homogenizer (Avestin) in 50 mm HEPES (pH 8.0), 300 mm NaCl, 0.5 mm phenylmethylsulfonyl fluoride",
+        "elution_buffer": "50\u2013500 mm imidazole-HCl (pH 8.0) gradient",
+        "desalting_process": "50 mm HEPES (pH 8.0), 1 mm DTT, and 15% glycerol (v/v).",
+        "source_key": "27387499"
+      },
+      {
+        "enzyme_name": "GST-SF3B2",
+        "organism_source": "Human",
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mm isopropyl \u03b2-d-thiogalactoside (GoldBio)",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "EmulsiFlex cell homogenizer (Avestin) in 50 mm HEPES (pH 8.0), 300 mm NaCl, 0.5 mm phenylmethylsulfonyl fluoride",
+        "elution_buffer": "50\u2013500 mm imidazole-HCl (pH 8.0) gradient",
+        "desalting_process": "50 mm HEPES (pH 8.0), 1 mm DTT, and 15% glycerol (v/v).",
+        "source_key": "27387499"
+      }
+    ]
+  },
+  "27629654": {
+    "proteins": [
+      {
+        "enzyme_name": "PaTrm5a",
+        "organism_source": "Pyrococcus abyssi",
+        "strain": "BL21 (DE3)",
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET-28a (+)",
+        "molecular_weight": "38.5 kDa",
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": "500 mM NaCl",
+        "desalting_process": "20 mM Tris-HCl (pH 8.0), 150 mM NaCl and 1 mM DTT",
+        "source_key": "27629654"
+      }
+    ]
+  },
+  "27672211": {
+    "proteins": [
+      {
+        "enzyme_name": "Dre2 ",
+        "organism_source": "Saccharomyces cerevisiae",
+        "strain": "RE2 shuffle, Gal-Dre2, BY4742, Dre2-TAP",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET21b-Dre2-",
+        "molecular_weight": null,
+        "medium_name": "Lb medium ",
+        "inducer": "0.2 mM IPTG, 3 h",
+        "induction_temperature": "25 \u00b0C",
+        "lysis_buffer": "50 mM Tris-HCl (pH 8.0), 10% glycerol, lysozyme (133 \u00b5g/ml), degassed",
+        "elution_buffer": null,
+        "desalting_process": "concentration with Amicon filters to remove imidazole; also exchange into 25 mM Tris-HCl (pH 8.0), 150 mM NaCl",
+        "source_key": "27672211"
+      }
+    ]
+  },
+  "28254839": {
+    "proteins": [
+      {
+        "enzyme_name": "ZIKV NS5 MTase",
+        "organism_source": "Aedes mosquitoes",
+        "strain": "n.a",
+        "expression_strain": "BL21 (DE3)",
+        "plasmid": "N\u2010terminus with a hexa\u2010histidine tag was cloned into the pET\u201021a vector (Novagen) with NdeI and XhoI restriction sites",
+        "molecular_weight": null,
+        "medium_name": "LB medium",
+        "inducer": " 0.5 mM IPTG",
+        "induction_temperature": "16 h at 16\u00b0C",
+        "lysis_buffer": "20 mM Tris\u2013HCl pH 8.0, 500 mM NaCl and 10% glycerol",
+        "elution_buffer": "20 mM Tris\u2013HCl pH 8.0, 500 mM NaCl and 10% glycerol 300 mM imidazole",
+        "desalting_process": null,
+        "source_key": "28254839"
+      }
+    ]
+  },
+  "28369540": {
+    "proteins": [
+      {
+        "enzyme_name": "2\u2032-O-methyladenosine",
+        "organism_source": "Nipponbare rice (O. sativa L. spp. japonica)",
+        "strain": "Y07126 and Y27126",
+        "expression_strain": null,
+        "plasmid": "pGEX-6P-3",
+        "molecular_weight": "33 kDa",
+        "medium_name": " YPD ",
+        "inducer": " ",
+        "induction_temperature": "0 psi, 65 psi, 15 psi, 550 \u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "28369540"
+      }
+    ]
+  },
+  "29163603": {
+    "proteins": [
+      {
+        "enzyme_name": "Fibrillarin",
+        "organism_source": "Arabidopsis thaliana",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "1 mM isopropyl-D-1-thiogalactopyranoside",
+        "induction_temperature": "1\u00b0C for 24 h",
+        "lysis_buffer": "500 mM NaCl, 25 mM tris pH 8, 10% glycerol, 20 mM imidazole, 0.1% triton X-100, 0.1 mM AEBSF and 0.1 mM DTT",
+        "elution_buffer": "200 mM NaCl, 25 mM tris pH 8, 20% glycerol, 0.1 mM AEBSF and 0.1 DTT",
+        "desalting_process": null,
+        "source_key": "29163603"
+      }
+    ]
+  },
+  "30197295": {
+    "proteins": [
+      {
+        "enzyme_name": "METTL16 (full length & catalytic domain)",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "Rosetta (DE3) pLysS (E. coli)",
+        "plasmid": "pET21 (Novagen)",
+        "molecular_weight": "63 kDa",
+        "medium_name": "autoinduction media",
+        "inducer": "Overnight",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "50 mM Bis-Tris [pH 7.0], 1 M NaCl, 10% glycerol, 1 mM dithiothreitol (DTT) and supplemented with protease inhibitors",
+        "elution_buffer": "20 mM Tris pH 7.8, 50 mM NaCl, 5 mM DTT, 1.5 mM SAH (for crystallization)",
+        "desalting_process": null,
+        "source_key": "30197295"
+      }
+    ]
+  },
+  "31031083": {
+    "proteins": [
+      {
+        "enzyme_name": "METTL1/WDR4",
+        "organism_source": "Homo sapiens",
+        "strain": "Sf21 cells.",
+        "expression_strain": null,
+        "plasmid": "pTriIJ-HV",
+        "molecular_weight": null,
+        "medium_name": "TC100 media ",
+        "inducer": "infection with recombinant baculovirus (P2 BIICs) ",
+        "induction_temperature": "72-120 h at 27\u00b0C with shaking at 360 rpm",
+        "lysis_buffer": "25 mM Tris-HCl pH 8.0, 300 mM NaCl, 1 mM TCEP, 5% glycerol, 0.25% CHAPS supplemented with Complete EDTA-free protease inhibitor tablets (Roche)",
+        "elution_buffer": "step elution over 20 CV of 25 mM Tris-HCl pH 8.0, 300 mM NaCl, 1 mM TCEP, 5% glycerol and 500 mM imidazole",
+        "desalting_process": null,
+        "source_key": "31031083"
+      }
+    ]
+  },
+  "31346037": {
+    "proteins": [
+      {
+        "enzyme_name": "Methyltransferase-like 21c (Mettl21c)",
+        "organism_source": "mice",
+        "strain": null,
+        "expression_strain": null,
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "31346037"
+      },
+      {
+        "enzyme_name": "Hspa8",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "E.coli BL21 (DE3)",
+        "plasmid": "pETDuet-1",
+        "molecular_weight": "70 kDa",
+        "medium_name": "LB medium",
+        "inducer": "100\u00b5M isopropyl \u03b2-d-thiogalactoside",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "50 mm Tris, pH 7.5, 500 mm NaCl, 10% (w/v) glycerol, 30 mm imidazole, 3 mm 2-mercaptoethanol, 0.5% Triton X-100, 1 tablet cOmpleteTM EDTA-free Protease Inhibitor Mixture (Roche), and 2 mm AEBSF (Gold Biotechnology).",
+        "elution_buffer": "50 mm Tris-HCl, pH 7.5, 500 mm NaCl, 300 mm imidazole",
+        "desalting_process": null,
+        "source_key": "31346037"
+      }
+    ]
+  },
+  "31601797": {
+    "proteins": [
+      {
+        "enzyme_name": "Caulobacter crescentus cell cycle-regulated DNA methyltransferase (CcrM)",
+        "organism_source": "Caulobacter crescentus",
+        "strain": "BL21(DE3) C + Escherichia coli strain.",
+        "expression_strain": "E.coli",
+        "plasmid": "N-terminal His-tag fusion protein (pXC2121)",
+        "molecular_weight": null,
+        "medium_name": "LB",
+        "inducer": "0.4 mM IPTG",
+        "induction_temperature": "16 \u00b0C for 16 hrs",
+        "lysis_buffer": "[20 mM HEPES (pH 8.0), 300 mM NaCl, 10% glycerol, 0.5 mM tris (2-carboxyethyl) phosphine (TCEP)] and 1 mM phenylmethylsulfonyl fluoride (PMSF)",
+        "elution_buffer": "20 mM HEPES (pH 8.0), 300 mM NaCl, 10% glycerol, 0.5 mM tris (2-carboxyethyl) phosphine (TCEP)] and 60-300 mM imidazole gradient ",
+        "desalting_process": null,
+        "source_key": "31601797"
+      }
+    ]
+  },
+  "31666994": {
+    "proteins": [
+      {
+        "enzyme_name": "PpBMT",
+        "organism_source": "Peucedanum praeruptorum",
+        "strain": null,
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pGEX-6P-1",
+        "molecular_weight": "Around 40",
+        "medium_name": null,
+        "inducer": null,
+        "induction_temperature": null,
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "31666994"
+      }
+    ]
+  },
+  "32437639": {
+    "proteins": [
+      {
+        "enzyme_name": "Dnmt5",
+        "organism_source": "C. neoformans strain H99",
+        "strain": null,
+        "expression_strain": "C. neoformans strain H99",
+        "plasmid": null,
+        "molecular_weight": null,
+        "medium_name": "YPAG medium",
+        "inducer": null,
+        "induction_temperature": "30\u00b0C",
+        "lysis_buffer": "TAP buffer (25 mM HEPES-KOH pH7.9, 0.1 mM EDTA, 0.5 mM EGTA, 2 mM MgCl2, 20% glycerol, 0.1% Tween-20, 300 mM KCl, 1 mM DTT, 1x EDTA-free Complete protease inhibitor",
+        "elution_buffer": "25 mM HEPES-KOH pH7.9, 2 mM MgCl2, 20% glycerol, 300 mM KCl, 1 mM DTT, 1x CPI, 0.4 mg/ml 3xFLAG peptide",
+        "desalting_process": "50 mM HEPES-KOH pH 7.9, 150 mM KCl, 10% glycerol, 2 mM \u03b2-mercaptoethanol",
+        "source_key": "32437639"
+      },
+      {
+        "enzyme_name": "Dnmt5",
+        "organism_source": "C. neoformans strain H99",
+        "strain": "JEL1",
+        "expression_strain": "S. cerevisiae strain JEL1",
+        "plasmid": "83\u03bd vector",
+        "molecular_weight": null,
+        "medium_name": "YPGL",
+        "inducer": "2% galactose",
+        "induction_temperature": "30\u00b0C",
+        "lysis_buffer": "50 mM NaH2PO4 pH 8, 300 mM NaCl, 10% glycerol, 10 mM imidazole, 2 mM \u03b2-mercaptoethanol, 0.02% NP40, 1x CPI",
+        "elution_buffer": "50 mM NaH2PO4 pH 8, 300 mM NaCl, 10% glycerol, 2 mM \u03b2-mercaptoethanol, 1x CPI, 300 mM Imidazole, for second column 150\u20131000 mM KCl gradient",
+        "desalting_process": "50 mM HEPES-KOH pH 7.9, 150 mM KCl, 10% glycerol, 2 mM \u03b2-mercaptoethanol",
+        "source_key": "32437639"
+      },
+      {
+        "enzyme_name": "Dnmt5 (residues 345\u2013747)",
+        "organism_source": "C. neoformans strain H99",
+        "strain": "BL21(DE3)",
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pMAL vector",
+        "molecular_weight": null,
+        "medium_name": "2x YT medium",
+        "inducer": "IPTG",
+        "induction_temperature": "overnight at 18 \u00b0C",
+        "lysis_buffer": null,
+        "elution_buffer": null,
+        "desalting_process": null,
+        "source_key": "32437639"
+      }
+    ]
+  },
+  "33693809": {
+    "proteins": [
+      {
+        "enzyme_name": "METTL18",
+        "organism_source": "Homo sapiens",
+        "strain": null,
+        "expression_strain": "Escherichia coli",
+        "plasmid": "pET28a ",
+        "molecular_weight": null,
+        "medium_name": null,
+        "inducer": "0.1 mM IPTG",
+        "induction_temperature": " 18\u00b0C overnight",
+        "lysis_buffer": "50 mM Tris\u2013HCl pH 7.4, 500 mM NaCl, 1% Triton X-100, 5% glycerol, 25 mM imidazole",
+        "elution_buffer": "(50 mM Tris\u2013HCl pH 7.4, 5% glycerol, 25 mM imidazole, supplemented with 0.5 M NaCl",
+        "desalting_process": "50 mM Tris\u2013HCl pH 7.4, 100 mM NaCl, 10% glycerol",
+        "source_key": "33693809"
+      }
+    ]
+  },
+  "36546776": {
+    "proteins": [
+      {
+        "enzyme_name": "NSP14 (Non-structural protein 14)",
+        "organism_source": "SARS-CoV-2",
+        "strain": null,
+        "expression_strain": "E. coli BL21(DE3)-RR-pRARE",
+        "plasmid": "pNIC-ZB vector with N-terminal His\u2086 and Z-Basic tags",
+        "molecular_weight": null,
+        "medium_name": "Terrific Broth (Merck), supplemented with 20 \u03bcM ZnCl2",
+        "inducer": "One OD600 reached 2.5, added 300 \u03bcM IPTG",
+        "induction_temperature": "18 \u00b0C",
+        "lysis_buffer": "50 mM HEPES pH 7.5, 500 mM NaCl, 10 mM imidazole, 5% glycerol, 1 mM TCEP + protease inhibitor cocktail + benzonase",
+        "elution_buffer": "IMAC: 50 mM HEPES pH 7.5, 500 mM NaCl, 300 mM imidazole, 5% glycerol, 1 mM TCEP\r\nSP: 50 mM HEPES pH 7.5, 1 M NaCl, 5% glycerol, 1 mM TCEP",
+        "desalting_process": "Post-elution, sample was diluted to 500 mM NaCl, cleaved with TEV protease, then re-purified and concentrated into SEC buffer: 50 mM HEPES pH 7.5, 500 mM NaCl, 5% glycerol, 1 mM TCEP",
+        "source_key": "36546776"
+      }
+    ]
+  },
+  "37137720": {
+    "proteins": [
+      {
+        "enzyme_name": "methyltransferase-like protein 7A (METTL7A)",
+        "organism_source": "Homo sapiens",
+        "strain": "LOBSTR-BL21(DE3) cells",
+        "expression_strain": "E. coli",
+        "plasmid": "pET21-10XHis-GST-HRV-dL5 (Addgene plasmid # 73214)",
+        "molecular_weight": null,
+        "medium_name": "terrific broth (TB) expression media at a ratio of 1:100",
+        "inducer": "1 mM IPTG ",
+        "induction_temperature": "15\u00b0C 24 hrs",
+        "lysis_buffer": "50 mM potassium phosphate (KPi) pH 7.0, 20% glycerol, 150 mM NaCl, 10 mM CHAPS, EDTA-free Halt Protease Inhibitor Cocktail) supplemented with 100 \u03bcg/ml lysozyme",
+        "elution_buffer": "His 60 (50 mM KPi pH 7.0, 20% glycerol, 10 mM CHAPS, 300 mM NaCl) with 300 mM imidazole",
+        "desalting_process": null,
+        "source_key": "37137720"
+      },
+      {
+        "enzyme_name": "methyltransferase-like protein 7A (METTL7A)",
+        "organism_source": "Homo sapiens",
+        "strain": "LOBSTR-BL21(DE3) cells",
+        "expression_strain": "E. coli",
+        "plasmid": "pET21-10XHis-GST-HRV-dL5 (Addgene plasmid # 73214)",
+        "molecular_weight": null,
+        "medium_name": "terrific broth (TB) expression media at a ratio of 1:100",
+        "inducer": "1 mM IPTG ",
+        "induction_temperature": "15\u00b0C 24 hrs",
+        "lysis_buffer": "N/A continuation form histage prurification to GST ",
+        "elution_buffer": "GSTrap FF purification buffer (50 mM KPi pH 7.0, 20% glycerol, 10 mM CHAPS, 150 mM NaCl)  with 10 mM reduced glutathione and was adjusted to pH 8.0",
+        "desalting_process": null,
+        "source_key": "37137720"
+      }
+    ]
+  }
+}

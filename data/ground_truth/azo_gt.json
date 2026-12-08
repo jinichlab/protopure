@@ -1,0 +1,774 @@
+{
+  "11134015": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Bacillus sp. ",
+        "strain": "OY1-2",
+        "expression_strain": "Escherichia coli GI618 and GI724",
+        "plasmid": "pTrcNd",
+        "molecular_weight": "No Mentioned",
+        "medium_name": "ID",
+        "inducer": "IPTG",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "20 mM sodium-phosphate buffer, pH 7.0",
+        "elution_buffer": "20 mm sodium-phosphate buffer, pH 7.0 with 10 mm \u03b2-NADH",
+        "desalting_process": "Dialysis againts 20 mM sodium phosphate buffer, pH 7.0",
+        "source_key": "11134015"
+      },
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Bacillus sp.",
+        "strain": "OY1-2",
+        "expression_strain": "Escherichia coli GI618 and GI724",
+        "plasmid": "pTrx-Fus",
+        "molecular_weight": "20 kDa",
+        "medium_name": "ID",
+        "inducer": "Tryptophan",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "20 mM sodium-phosphate buffer, pH 7.0",
+        "elution_buffer": "20 mm sodium-phosphate buffer, pH 7.0 with 10 mm \u03b2-NADH",
+        "desalting_process": "Dialysis againts 20 mM sodium phosphate buffer, pH 7.0",
+        "source_key": "11134015"
+      }
+    ]
+  },
+  "11583992": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase AcpD",
+        "organism_source": "Escherichia coli",
+        "strain": "JM109 (DE3)",
+        "expression_strain": "Escherichia coli JM109 (DE3)",
+        "plasmid": "pET",
+        "molecular_weight": "23 kDa",
+        "medium_name": "LB",
+        "inducer": "3h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "20 mM Tris-HCl (pH 8.0), 1 mM EDTA, Lysozyme 0.1 mg/ml.",
+        "elution_buffer": "Buffer A (20 mM Tris-HCl (pH 8.0), 1 mM EDTA), containing a linear gradient of NaCl, from 0 to 0.6 M;  buffer A containing 0.4mM NADH; Buffer B (20 mM Tris-HCl (pH 7.5), 0.2 M NaCl, 2 mM 2-mercaptoethanol); buffer B containing a linear gradient of potassium phosphaate (pH 7.5), from 0 to 50 mM; buffer A containing a linear gradient of NaCl, from 0 to 0.6 M; buffer A containing ammonium sulfate (30-0% saturation)",
+        "desalting_process": "Not mentioned",
+        "source_key": "11583992"
+      }
+    ]
+  },
+  "12147495": {
+    "proteins": [
+      {
+        "enzyme_name": "aerobic azoreductase",
+        "organism_source": "X. azovorans KF46F",
+        "strain": "DSM 13620",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "30 KDa",
+        "medium_name": "mineral medium",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "100 mM potassium phosphate buffer (pH 7.1)",
+        "elution_buffer": "linear gradient of 0.1 M K-phosphate buffer into 0.1 M K-phosphate buffer plus 60 mM NADH; linear gradient of K-phosphate buffer (0.1 M, pH 8.5) PLUS 0.5 M (NH4)2SO4 into K-phosphate buffer (0.1 m, pH 8.5) plus 50% (vol/vol) ethylene glycol; K-phosphate buffer (0.1 M, pH 7.1)",
+        "desalting_process": "Not mentioned",
+        "source_key": "12147495"
+      }
+    ]
+  },
+  "12706351": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Enterobacter agglomerans",
+        "strain": "Enterobacter agglomerans",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "28 kDa",
+        "medium_name": "nutrient broth",
+        "inducer": "24 h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "50 mM sodium phosphate buffer (pH 7.0) containing 0.5 mM EDTA and 0.1% (v/v) 2-mercaptoethanol",
+        "elution_buffer": "50 mM sodium phosphate buffer (pH 7.0) containing 0.5 mM EDTA and 0.1% (v/v) 2-mercaptoethanol; linear gradient of sodium chloride (0-500 mM) in 50 mM sodium phosphate buffer (pH 7.0) containing 0.5 mM EDTA and 0.1% (v/v) 2-mercaptoethanol; 50 mM sodium phosphate buffer (pH 7.0) containing 0.5 mM EDTA and 0.1% (v/v) 2-mercaptoethanol containing 10 mM NADH ",
+        "desalting_process": "Dialysis againts 50 mM sodium phosphate buffer (pH 7.0) containing 0.5 mM EDTA and 0.1% (v/v) 2-mercaptoethanol",
+        "source_key": "12706351"
+      }
+    ]
+  },
+  "14766562": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Bacillus sp.",
+        "strain": "SF",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "61.6 kDa",
+        "medium_name": "Complex",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "50 mM NaH2PO4 buffer, pH 7",
+        "elution_buffer": "50 mM NaH2PO4 buffer, pH 7 with a linear gradient from 0-1M NaCl",
+        "desalting_process": "Dialysis againts 50 mM NaH2PO4 buffer, pH 7",
+        "source_key": "14766562"
+      }
+    ]
+  },
+  "15003265": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoA",
+        "organism_source": "Enterococcus faecali",
+        "strain": "DSM 13620",
+        "expression_strain": "Escherichia coli BL21 Gold (DE3)pLysS",
+        "plasmid": "pET-11a ",
+        "molecular_weight": "23 and 43 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 2.5 hours",
+        "induction_temperature": "37\u00b0C",
+        "lysis_buffer": " 25mM Tris\u2013HCl pH 7.5",
+        "elution_buffer": "25mM Tris\u2013HCl followed by a NaCl gradient of 0-1 M; 25 mM potassium phosphate (pH 7.1), containing 0.1 M NaCl",
+        "desalting_process": "Dialysis against 25mM Tris\u2013HCl (pH 8.0)",
+        "source_key": "15003265"
+      }
+    ]
+  },
+  "15870453": {
+    "proteins": [
+      {
+        "enzyme_name": "NADPH-flavin azoreductase (Azo1)",
+        "organism_source": "Staphylococcus aureus",
+        "strain": "ATCC 25923",
+        "expression_strain": "Escherichia coli BL21 Gold (DE3)pLysS",
+        "plasmid": "pET-11d",
+        "molecular_weight": "20 and 85 KDa",
+        "medium_name": "LB",
+        "inducer": "2.5 h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "25mM Tris\u2013HCl followed by a NaCl gradient of 0-1 M; One volume of 10 mM potassium phosphate (pH 7.1) containing 2.0 M ammonium sulfate was mixed with one volume of the purified dimeric enzyme;  10 mM potassium phosphate (pH 7.1) containing 1.0 M ammonium sulfate with a linear gradient of (NH4)2SO4 sulfate from 1 to 0 M; 25 mM potassium phosphate (pH 7.1) plus 0.1 M NaCl",
+        "desalting_process": "Dialysis against 25mM Tris\u2013HCl (pH 8.0)",
+        "source_key": "15870453"
+      }
+    ]
+  },
+  "17904577": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase 1",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": "Not mentioned",
+        "expression_strain": "E. coli BL21(DE3)pLysS",
+        "plasmid": "pET-28b(+)",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol",
+        "inducer": "IPTG",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "20 mM Tris\u2013HCl (pH 8.0) containing 0.3 M NaCl",
+        "desalting_process": "Not mentioned",
+        "source_key": "17904577"
+      }
+    ]
+  },
+  "18337254": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoR",
+        "organism_source": "Escherichia coli",
+        "strain": "Not mentioned",
+        "expression_strain": "Escherichia coli BL21(DE3)",
+        "plasmid": "pET-22b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB",
+        "inducer": "3 h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "50 mM Tris-HCl, pH 7.5, 2 mM 2-mercaptoethanol, 500 mM NaCl, 20 mM imidazole, and 10 mg/ml lysozyme by sonication",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "18337254"
+      }
+    ]
+  },
+  "18791262": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase AzoA",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "ATCC 27274",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Brain Heart Infusion (BHI) medium",
+        "inducer": "Not mentioned",
+        "induction_temperature": "37\u00b0C",
+        "lysis_buffer": "50 mM potassium phosphate buffer, pH 7, with lysozyme and DNase I",
+        "elution_buffer": "30% isopropanol; 10 mM Tris-Cl, pH 8, containing  a linear gradient of NaCl from 0 to 200 mM; 30% isopropanol containing 3 M NaCl.",
+        "desalting_process": "10 mM Tris-Cl, pH 8; 50 mM potassium phosphate buffer, pH 7.",
+        "source_key": "18791262"
+      }
+    ]
+  },
+  "19666717": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase azoR",
+        "organism_source": "Escherichia coli",
+        "strain": "JM109",
+        "expression_strain": "Escherichia coli JM109",
+        "plasmid": "pGEX-4T-1",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB",
+        "inducer": "IPTG 3h",
+        "induction_temperature": "37 \u00b0C",
+        "lysis_buffer": "20 mM sodium phosphate buffer, pH 7.0.",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "19666717"
+      }
+    ]
+  },
+  "20057057": {
+    "proteins": [
+      {
+        "enzyme_name": "paAzoR1 Y131F mutant",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": "ATCC 27274",
+        "expression_strain": "Escherichia coli BL21(DE3)pLysS",
+        "plasmid": "pET28b(+)",
+        "molecular_weight": "25KDa",
+        "medium_name": "Not mentioned",
+        "inducer": "IPTG",
+        "induction_temperature": "37\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "250 mM imidazole",
+        "desalting_process": "Not mentioned",
+        "source_key": "20057057"
+      }
+    ]
+  },
+  "20417637": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase (paAzoR1)",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E. coli BL21(DE3)pLysS",
+        "plasmid": "pET-28b(+)",
+        "molecular_weight": "23,331.3 Da (without tag), 25,040.1 Da (with tag) ",
+        "medium_name": "LB",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "20417637"
+      },
+      {
+        "enzyme_name": "Azoreductase (paAzoR2)",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E. coli BL21(DE3)pLysS",
+        "plasmid": "pET-28b(+)",
+        "molecular_weight": "21,571.3 Da (without tag), 23,280.1 Da (with tag)",
+        "medium_name": "LB",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "20417637"
+      },
+      {
+        "enzyme_name": "Azoreductase (paAzoR3)",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E. coli BL21(DE3)pLysS",
+        "plasmid": "pET-28b(+)",
+        "molecular_weight": "24,179.7 Da (without tag), 25,888.5 Da (with tag)",
+        "medium_name": "LB",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "20417637"
+      }
+    ]
+  },
+  "21203919": {
+    "proteins": [
+      {
+        "enzyme_name": "paAzoR1",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": "PAO1 ",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "21203919"
+      },
+      {
+        "enzyme_name": "paAzoR2",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": "PAO1 ",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "21203919"
+      },
+      {
+        "enzyme_name": "paAzoR3",
+        "organism_source": "Pseudomonas aeruginosa",
+        "strain": "PAO1 ",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "21203919"
+      }
+    ]
+  },
+  "21890348": {
+    "proteins": [
+      {
+        "enzyme_name": "FMN-dependent NADPH azoreductase (PpAzoR) from",
+        "organism_source": "Pseudomonas putida",
+        "strain": "MET94",
+        "expression_strain": "E. coli BL21star (DE3)",
+        "plasmid": "pETDuet-1",
+        "molecular_weight": "65 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 4h",
+        "induction_temperature": "25\u00b0C and ON",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "21890348"
+      }
+    ]
+  },
+  "22182443": {
+    "proteins": [
+      {
+        "enzyme_name": "pAzoC",
+        "organism_source": "C. perfringens",
+        "strain": "ATCC 3626",
+        "expression_strain": "E.coli BL21pLysS",
+        "plasmid": "pET-15b",
+        "molecular_weight": "22.6 kDa",
+        "medium_name": "LB",
+        "inducer": "Not mentioned",
+        "induction_temperature": "37\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "22182443"
+      }
+    ]
+  },
+  "24177163": {
+    "proteins": [
+      {
+        "enzyme_name": "BrAzo",
+        "organism_source": "Brevibacillus laterosporus",
+        "strain": "TISTR1911",
+        "expression_strain": "E. coli BL21(DE3)RIL",
+        "plasmid": "pET-28b",
+        "molecular_weight": "25 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 20h",
+        "induction_temperature": "25\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "25 mM HEPES buffer (pH 7.0)",
+        "source_key": "24177163"
+      }
+    ]
+  },
+  "26621870": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E.coli BL21",
+        "plasmid": "pET-28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol-betaine",
+        "inducer": "IPTG 16 h",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "0-250 mM imidazole in elution buffer",
+        "desalting_process": "20 mM Tris/HCl, pH 8, and 100 mM NaCl at 4 \u25e6C in 14 kDa cut-off dialysis tubing.",
+        "source_key": "26621870"
+      },
+      {
+        "enzyme_name": "paWrbA",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E.coli BL21",
+        "plasmid": "pET-28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol-betaine",
+        "inducer": "IPTG 16 h",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "0-250 mM imidazole in elution buffer",
+        "desalting_process": "20 mM Tris/HCl, pH 8, and 100 mM NaCl at 4 \u25e6C in 14 kDa cut-off dialysis tubing.",
+        "source_key": "26621870"
+      },
+      {
+        "enzyme_name": "paYieF",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E.coli BL21",
+        "plasmid": "pET-28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol-betaine",
+        "inducer": "IPTG 16 h",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "0-500 mM imidazole in elution buffer",
+        "desalting_process": "20 mM Tris/HCl, pH 8, and 100 mM NaCl at 4 \u25e6C in 14 kDa cut-off dialysis tubing.",
+        "source_key": "26621870"
+      },
+      {
+        "enzyme_name": "paArsH",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E.coli BL21",
+        "plasmid": "pET-28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol-betaine",
+        "inducer": "IPTG 16 h",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "0-250 mM imidazole in elution buffer",
+        "desalting_process": "20 mM Tris/HCl, pH 8, and 100 mM NaCl at 4 \u25e6C in 14 kDa cut-off dialysis tubing.",
+        "source_key": "26621870"
+      },
+      {
+        "enzyme_name": "paMdaB",
+        "organism_source": "P. aeruginosa PA01",
+        "strain": "PAO1",
+        "expression_strain": "E.coli BL21",
+        "plasmid": "pET-28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB-sorbitol-betaine",
+        "inducer": "IPTG 16 h",
+        "induction_temperature": "18\u00b0C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "0-250 mM imidazole in elution buffer",
+        "desalting_process": "20 mM Tris/HCl, pH 8, and 100 mM NaCl at 4 \u25e6C in 14 kDa cut-off dialysis tubing.",
+        "source_key": "26621870"
+      }
+    ]
+  },
+  "26724685": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoH",
+        "organism_source": "H. elongata",
+        "strain": "IBRC-M10216 (DSM 2581T)",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET21a",
+        "molecular_weight": "22 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 3 h",
+        "induction_temperature": "30\u25e6C",
+        "lysis_buffer": "50 mM sodium phosphate pH 7.6 and 1 mM phenylmethylsulfonyl fluoride (PMSF) in double-distilled water",
+        "elution_buffer": "100 mM imidazole in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "26724685"
+      }
+    ]
+  },
+  "27502282": {
+    "proteins": [
+      {
+        "enzyme_name": "PA1024",
+        "organism_source": "Pseudomonas aeruginosa PAO1",
+        "strain": "Not mentioned",
+        "expression_strain": "E. coli Rosetta(DE3)pLysS",
+        "plasmid": "pET20b( +)",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Terrific Broth medium",
+        "inducer": "IPTG 18h",
+        "induction_temperature": "20\u202f\u00b0C",
+        "lysis_buffer": "10mMimidazole,300mMNaCl,10%v/vglyc erol, 1 mM phenylmethylsulfonyl fluoride, 5 mM MgCl2 , 2 mg/ml lysozyme, 5 g/ml DNase, 5 g/ml RNase, and 20 mM sodium phosphate, pH 7.4.",
+        "elution_buffer": "500 mM imidazole in equilibra tion buffer.",
+        "desalting_process": "Dialysis against 20 mM Tris-Cl, pH 8.0, 200 mM NaCl, 10% glycerol",
+        "source_key": "27502282"
+      }
+    ]
+  },
+  "28467413": {
+    "proteins": [
+      {
+        "enzyme_name": "Azoreductase",
+        "organism_source": "Staphylococcus aureus,",
+        "strain": "Strain S1 (KU898286)",
+        "expression_strain": "Not mentioned",
+        "plasmid": "Not mentioned",
+        "molecular_weight": "29 kDa",
+        "medium_name": "MDM medium",
+        "inducer": "24 h",
+        "induction_temperature": "30\u25e6C",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": " linear gradient of 0\u20130.5 M with phosphate buffer saline (pH7.2, 0.5 M NaCl)",
+        "desalting_process": "Dialysis againts dialyzed against 0.1 M phosphate buffer (pH 7.2)",
+        "source_key": "28467413"
+      }
+    ]
+  },
+  "28545445": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoA",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "V583",
+        "expression_strain": "E. coli strain XL1Blue",
+        "plasmid": "pQE30",
+        "molecular_weight": "25 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Imidazol in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "28545445"
+      },
+      {
+        "enzyme_name": "EF0404",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "V583",
+        "expression_strain": "E. coli strain XL1Blue",
+        "plasmid": "pQE30",
+        "molecular_weight": "25 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Imidazol in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "28545445"
+      },
+      {
+        "enzyme_name": "EF0648",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "V583",
+        "expression_strain": "E. coli strain XL1Blue",
+        "plasmid": "pQE30",
+        "molecular_weight": "25 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Imidazol in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "28545445"
+      },
+      {
+        "enzyme_name": "EF0655",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "V583",
+        "expression_strain": "E. coli strain XL1Blue",
+        "plasmid": "pQE30",
+        "molecular_weight": "22 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Imidazol in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "28545445"
+      },
+      {
+        "enzyme_name": "EF1181",
+        "organism_source": "Enterococcus faecalis",
+        "strain": "V583",
+        "expression_strain": "E. coli strain XL1Blue",
+        "plasmid": "pQE30",
+        "molecular_weight": "30 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "Not mentioned",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "Not mentioned",
+        "elution_buffer": "Imidazol in elution buffer",
+        "desalting_process": "Not mentioned",
+        "source_key": "28545445"
+      }
+    ]
+  },
+  "30342139": {
+    "proteins": [
+      {
+        "enzyme_name": "azoreductase",
+        "organism_source": "Chromobacterium violaceum",
+        "strain": "MTCC 2656",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET28a(+)",
+        "molecular_weight": "24.0 kDa",
+        "medium_name": "LB",
+        "inducer": "8 h",
+        "induction_temperature": "16 \u00b0C",
+        "lysis_buffer": "20\u202fmM Tris-HCl, 250\u202fmM NaCl pH\u202f7.5 with 2.5% Glycerol",
+        "elution_buffer": "250 mM imidazole in 20 mM Tris-HCl and 250 mM NaCl",
+        "desalting_process": "Dyalisis against potassium phosphate buffer (25 mM KH2PO4 and 25 mM K2HPO4 pH 7.2",
+        "source_key": "30342139"
+      }
+    ]
+  },
+  "30465830": {
+    "proteins": [
+      {
+        "enzyme_name": "azoreductase",
+        "organism_source": "Halomonas sp.",
+        "strain": "GT",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET-30a",
+        "molecular_weight": "21.68 kDa",
+        "medium_name": "Not mentioned",
+        "inducer": "IPTG 6h",
+        "induction_temperature": "Not mentioned",
+        "lysis_buffer": "phosphate buffer (pH 7.0)",
+        "elution_buffer": "Not mentioned",
+        "desalting_process": "Not mentioned",
+        "source_key": "30465830"
+      }
+    ]
+  },
+  "31449862": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoRed2",
+        "organism_source": "Streptomyces sp",
+        "strain": "sp. S27",
+        "expression_strain": "E. coli BL21 (DE3)",
+        "plasmid": "pET28a(+)",
+        "molecular_weight": "28.89 kDa",
+        "medium_name": "LB",
+        "inducer": "IPTG 20\u202fh",
+        "induction_temperature": "20\u202f\u00b0C",
+        "lysis_buffer": "PBS buffer pH 7.4",
+        "elution_buffer": "linear imidazole gradient (20\u2013500\u202fmM) in PBS buffer (pH\u202f7.4).",
+        "desalting_process": "Not mentioned",
+        "source_key": "31449862"
+      }
+    ]
+  },
+  "31967777": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoA",
+        "organism_source": "Bacillus wakoensis",
+        "strain": "AO1",
+        "expression_strain": "E. coli NEB10\u03b2",
+        "plasmid": "pBAD vector",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "Terrific Broth medium",
+        "inducer": "Arabionse 40 h",
+        "induction_temperature": "25\u00b0 C",
+        "lysis_buffer": "50 mM TRIS/HCl buffer pH 8.0 containing 0.5 M NaCl and 0.1 mM phenylmethylsulfonyl fluoride (PMSF),",
+        "elution_buffer": "50 mM TRIS/HCl at pH 8.0, 0.5 M NaCl, and 500 mM imidazole",
+        "desalting_process": "50 mM TRIS/HCl at pH 8.0 using EconoPac desalting columns",
+        "source_key": "31967777"
+      }
+    ]
+  },
+  "35080802": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoRo+FDCmutant",
+        "organism_source": "Rhodococcus opacus",
+        "strain": "1CP",
+        "expression_strain": "E. coli BL21(DE3), SHuffle, and C41(DE3)",
+        "plasmid": "pET16bP",
+        "molecular_weight": "70 kDa",
+        "medium_name": "LB agar, LBNB, LB with 10% glycerol, and LB with 1% ethanol,",
+        "inducer": "IPTG ON",
+        "induction_temperature": "20 \u00b0C",
+        "lysis_buffer": "25 mM Tris-HCl buffer at pH 7.5\u200b, DNAse",
+        "elution_buffer": "20 to 100% Tris-HCl buffer containing 500 mM imidazole at pH 7.5\u200b",
+        "desalting_process": "Amonium sulfate precipitation  and then 100 mM Phosphate buffer, pH 7.0",
+        "source_key": "35080802"
+      },
+      {
+        "enzyme_name": "AzoRo+FDCtriple mutant",
+        "organism_source": "Rhodococcus opacus",
+        "strain": "1CP",
+        "expression_strain": "E. coli BL21(DE3), SHuffle, and C41(DE3)",
+        "plasmid": "pET16bP",
+        "molecular_weight": "70 kDa",
+        "medium_name": "LB agar, LBNB, LB with 10% glycerol, and LB with 1% ethanol,",
+        "inducer": "IPTG ON",
+        "induction_temperature": "20 \u00b0C",
+        "lysis_buffer": "25 mM Tris-HCl buffer at pH 7.5\u200b, DNAse",
+        "elution_buffer": "20 to 100% Tris-HCl buffer containing 500 mM imidazole at pH 7.5\u200b",
+        "desalting_process": "Amonium sulfate precipitation  and then 100 mM Phosphate buffer, pH 7.0",
+        "source_key": "35080802"
+      },
+      {
+        "enzyme_name": "FDCmutant+AzoRo",
+        "organism_source": "Rhodococcus opacus",
+        "strain": "1CP",
+        "expression_strain": "E. coli BL21(DE3), SHuffle, and C41(DE3)",
+        "plasmid": "pET16bP",
+        "molecular_weight": "70 kDa",
+        "medium_name": "LB agar, LBNB, LB with 10% glycerol, and LB with 1% ethanol,",
+        "inducer": "IPTG ON",
+        "induction_temperature": "20 \u00b0C",
+        "lysis_buffer": "25 mM Tris-HCl buffer at pH 7.5\u200b, DNAse",
+        "elution_buffer": "20 to 100% Tris-HCl buffer containing 500 mM imidazole at pH 7.5\u200b",
+        "desalting_process": "Amonium sulfate precipitation  and then 100 mM Phosphate buffer, pH 7.0",
+        "source_key": "35080802"
+      },
+      {
+        "enzyme_name": "FDCtrople mutant+ AzoRo",
+        "organism_source": "Rhodococcus opacus",
+        "strain": "1CP",
+        "expression_strain": "E. coli BL21(DE3), SHuffle, and C41(DE3)",
+        "plasmid": "pET16bP",
+        "molecular_weight": "70 kDa",
+        "medium_name": "LB agar, LBNB, LB with 10% glycerol, and LB with 1% ethanol,",
+        "inducer": "IPTG ON",
+        "induction_temperature": "20 \u00b0C",
+        "lysis_buffer": "25 mM Tris-HCl buffer at pH 7.5\u200b, DNAse",
+        "elution_buffer": "20 to 100% Tris-HCl buffer containing 500 mM imidazole at pH 7.5\u200b",
+        "desalting_process": "Amonium sulfate precipitation  and then 100 mM Phosphate buffer, pH 7.0",
+        "source_key": "35080802"
+      }
+    ]
+  },
+  "38740275": {
+    "proteins": [
+      {
+        "enzyme_name": "AzoR",
+        "organism_source": "Anaerotignum lactatifermentan",
+        "strain": "DSM 14214",
+        "expression_strain": "autolysis E. coli strain XJb (DE3)",
+        "plasmid": "pET28b",
+        "molecular_weight": "Not mentioned",
+        "medium_name": "LB",
+        "inducer": "Arabinose ON",
+        "induction_temperature": "37\u00b0 C",
+        "lysis_buffer": "0.5 M NaCl, 50 mM sodium phosphate, 50 mM imidazole, pH 8.0, Lysozyme",
+        "elution_buffer": "500 mM NaCl, 50 mM sodium phosphate, 250 mM imidazole, pH 8.0",
+        "desalting_process": "Dyalisis againts 50 mM sodium phosphate buffer at pH 7.2.",
+        "source_key": "38740275"
+      }
+    ]
+  }
+}
