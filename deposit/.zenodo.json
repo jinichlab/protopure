@@ -1,0 +1,89 @@
+{
+  "upload_type": "software",
+  "title": "ProtoPure: literature mining and analysis of protein purification protocols at proteome scale",
+  "description": "<p>Pipeline for mining protein purification protocols from the primary literature. ProtoPure retrieves publications associated with UniProt entries, classifies those that report purification protocols, extracts the methods section, reconstructs purification conditions against a structured twelve-field schema with a large language model, and groups semantically equivalent conditions using contextual biological sentence embeddings.</p><p>This record archives the source code and analysis scripts. The extracted records, cluster assignments and sentence embeddings are deposited as a separate dataset; the interactive browser is at <a href=\"https://huggingface.co/spaces/richiam/ProtoPure\">huggingface.co/spaces/richiam/ProtoPure</a>.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "protein purification",
+    "literature mining",
+    "information extraction",
+    "large language models",
+    "sentence embeddings",
+    "proteome-scale analysis",
+    "UniProt"
+  ],
+  "creators": [
+    {
+      "name": "Almada-Monter, Ricardo",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA",
+      "orcid": "0009-0007-7201-3125"
+    },
+    {
+      "name": "Martinez-Lomeli, Jose",
+      "affiliation": "Department of Molecular, Cell and Systems Biology, University of California Riverside, Riverside, CA, USA"
+    },
+    {
+      "name": "Garay, Erika",
+      "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California San Diego, La Jolla, CA, USA",
+      "orcid": "0000-0001-6898-2256"
+    },
+    {
+      "name": "Trevilla-Santa Ana, Joaquin",
+      "affiliation": "Instituto Tecnologico de Tijuana, Tijuana, Baja California, Mexico",
+      "orcid": "0009-0009-1103-9043"
+    },
+    {
+      "name": "Spencer, Amanda",
+      "affiliation": "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California San Diego, La Jolla, CA, USA"
+    },
+    {
+      "name": "Siordia, Adriana",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+    },
+    {
+      "name": "Chordiya, Param",
+      "affiliation": "Department of Electrical and Computer Engineering, University of California San Diego, La Jolla, CA, USA",
+      "orcid": "0009-0009-6839-0782"
+    },
+    {
+      "name": "Luna-Armijo, Sofia",
+      "affiliation": "Universidad Autonoma de Baja California, Tijuana, Baja California, Mexico",
+      "orcid": "0009-0002-6207-039X"
+    },
+    {
+      "name": "Espinoza-Herrera, Javier",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA",
+      "orcid": "0009-0004-8644-5867"
+    },
+    {
+      "name": "Roethler, Nathaniel",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+    },
+    {
+      "name": "Veskimagi, Sarah Marta",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+    },
+    {
+      "name": "Uppal, Akshay",
+      "affiliation": "Halicioglu School of Data Science and Computing, University of California San Diego, La Jolla, CA, USA"
+    },
+    {
+      "name": "Shamshoum, Melina",
+      "affiliation": "Departamento de Matematicas, Facultad de Ciencias, UNAM, Ciudad de Mexico, Mexico"
+    },
+    {
+      "name": "Jinich, Adrian",
+      "affiliation": "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA",
+      "orcid": "0000-0001-8616-9250"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://huggingface.co/spaces/richiam/ProtoPure",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Supported by the HHMI Hanna Gray Fellowship and the NIH FIRST Program Fellowship (U54CA272220)."
+}

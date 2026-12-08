@@ -1,0 +1,115 @@
+cff-version: 1.2.0
+message: >-
+  If you use ProtoPure, please cite both this software and the
+  accompanying article.
+title: "ProtoPure: literature mining and analysis of protein purification protocols at proteome scale"
+abstract: >-
+  Pipeline for mining protein purification protocols from the primary
+  literature. ProtoPure retrieves publications associated with UniProt
+  entries, classifies those that report purification protocols, extracts
+  the methods section, reconstructs purification conditions against a
+  structured twelve-field schema with a large language model, and groups
+  semantically equivalent conditions using contextual biological sentence
+  embeddings.
+type: software
+license: MIT
+repository-code: "https://github.com/jinichlab/llm_extractor"
+url: "https://huggingface.co/spaces/richiam/ProtoPure"
+keywords:
+  - protein purification
+  - literature mining
+  - information extraction
+  - large language models
+  - sentence embeddings
+  - proteome-scale analysis
+  - UniProt
+authors:
+  - given-names: Ricardo
+    family-names: Almada-Monter
+    orcid: "https://orcid.org/0009-0007-7201-3125"
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Jose
+    family-names: Martinez-Lomeli
+    affiliation: "Department of Molecular, Cell and Systems Biology, University of California Riverside, Riverside, CA, USA"
+  - given-names: Erika
+    family-names: Garay
+    orcid: "https://orcid.org/0000-0001-6898-2256"
+    affiliation: "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California San Diego, La Jolla, CA, USA"
+  - given-names: "Joaquín"
+    family-names: "Trevilla-Santa Ana"
+    orcid: "https://orcid.org/0009-0009-1103-9043"
+    affiliation: "Instituto Tecnológico de Tijuana, Tijuana, Baja California, Mexico"
+  - given-names: Amanda
+    family-names: Spencer
+    affiliation: "Skaggs School of Pharmacy and Pharmaceutical Sciences, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Adriana
+    family-names: Siordia
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Param
+    family-names: Chordiya
+    orcid: "https://orcid.org/0009-0009-6839-0782"
+    affiliation: "Department of Electrical and Computer Engineering, University of California San Diego, La Jolla, CA, USA"
+  - given-names: "Sofía"
+    family-names: Luna-Armijo
+    orcid: "https://orcid.org/0009-0002-6207-039X"
+    affiliation: "Universidad Autónoma de Baja California, Tijuana, Baja California, Mexico"
+  - given-names: Javier
+    family-names: Espinoza-Herrera
+    orcid: "https://orcid.org/0009-0004-8644-5867"
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Nathaniel
+    family-names: Roethler
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+  - given-names: "Sarah Marta"
+    family-names: "Veskimägi"
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Akshay
+    family-names: Uppal
+    affiliation: "Halıcıoğlu School of Data Science and Computing, University of California San Diego, La Jolla, CA, USA"
+  - given-names: Melina
+    family-names: Shamshoum
+    affiliation: "Departamento de Matemáticas, Facultad de Ciencias, UNAM, Ciudad de México, Mexico"
+  - given-names: Adrian
+    family-names: Jinich
+    orcid: "https://orcid.org/0000-0001-8616-9250"
+    affiliation: "Department of Chemistry and Biochemistry, University of California San Diego, La Jolla, CA, USA"
+preferred-citation:
+  type: article
+  title: "ProtoPure: Literature Mining and Analysis of Protein Purification Protocols at Proteome Scale"
+  authors:
+    - given-names: Ricardo
+      family-names: Almada-Monter
+      orcid: "https://orcid.org/0009-0007-7201-3125"
+    - given-names: Jose
+      family-names: Martinez-Lomeli
+    - given-names: Erika
+      family-names: Garay
+      orcid: "https://orcid.org/0000-0001-6898-2256"
+    - given-names: "Joaquín"
+      family-names: "Trevilla-Santa Ana"
+      orcid: "https://orcid.org/0009-0009-1103-9043"
+    - given-names: Amanda
+      family-names: Spencer
+    - given-names: Adriana
+      family-names: Siordia
+    - given-names: Param
+      family-names: Chordiya
+      orcid: "https://orcid.org/0009-0009-6839-0782"
+    - given-names: "Sofía"
+      family-names: Luna-Armijo
+      orcid: "https://orcid.org/0009-0002-6207-039X"
+    - given-names: Javier
+      family-names: Espinoza-Herrera
+      orcid: "https://orcid.org/0009-0004-8644-5867"
+    - given-names: Nathaniel
+      family-names: Roethler
+    - given-names: "Sarah Marta"
+      family-names: "Veskimägi"
+    - given-names: Akshay
+      family-names: Uppal
+    - given-names: Melina
+      family-names: Shamshoum
+    - given-names: Adrian
+      family-names: Jinich
+      orcid: "https://orcid.org/0000-0001-8616-9250"
+  year: 2026

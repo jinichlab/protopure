@@ -3,7 +3,7 @@
 Fetch UniProt IDs for azoreductase PMIDs missing them in test_uniprot_id.json.
 
 One-off helper for the azoreductase case study.  Neither of its two inputs is
-redistributed with this repository (see deposit/ for the checksums), so both
+redistributed with this repository (see reproducibility/ for the checksums), so both
 paths must be supplied:
 
     PROTOPURE_AZO_PROTEINS=/path/to/test_uniprot_id.json \

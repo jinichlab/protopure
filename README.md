@@ -105,7 +105,7 @@ protopure/
 │   ├── sams/run_sams.sh              # SAM-enzyme benchmark
 │   ├── applications/                 # 3 protein families + 3 proteomes
 │   └── clustering/run_clustering.sh  # encoder grid search + final clustering
-├── data/
+├── data/                             # see data/README.md
 │   ├── ground_truth/                 # curated gold-standard records
 │   ├── corpus/                       # per-collection PMID manifests
 │   └── uniprot/                      # UniProt source tables (.tsv.gz)
