@@ -111,7 +111,6 @@ protopure/
 │   └── uniprot/                      # UniProt source tables (.tsv.gz)
 ├── deposit/                          # builds and uploads the Zenodo record
 ├── reproducibility/                  # input checksums + verification script
-├── tools/                            # text-audit scanners
 ├── environment.yml
 └── LICENSE
 ```

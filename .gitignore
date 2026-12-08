@@ -31,3 +31,7 @@ api_key*.txt
 *.swo
 *~
 .DS_Store
+
+# internal tooling -- text audits and the old-repo cleanup planner; not published
+tools/
+repo_cleanup/
