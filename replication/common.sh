@@ -75,7 +75,7 @@ check_env() {
         echo "The active python is $(command -v python || echo '<none>')" >&2
         echo "but these modules are not importable: ${missing_mods[*]}" >&2
         echo "Activate the project environment first:" >&2
-        echo "    conda activate llm_extractor_" >&2
+        echo "    conda activate protopure" >&2
         exit 1
     fi
     [[ "$DRYRUN" == "1" ]] && echo "  [env ok]        $(command -v python)"

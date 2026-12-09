@@ -15,14 +15,16 @@ Helper: `download_uniprot_tables.sh` re-fetches the six UniProt selection
 tables. They already ship in `data/uniprot/`; this exists so the selection is
 reproducible.
 
+All commands below are run **from the repository root**.
+
 ## Before you start
 
 ```bash
-conda env create -f ../environment.yml
-conda activate llm_extractor_
+conda env create -f environment.yml
+conda activate protopure
 
-cp ../api_keys.txt.example       ../api_keys.txt        # and fill in
-cp ../api_keys_llama.txt.example ../api_keys_llama.txt  # and fill in
+cp api_keys.txt.example       api_keys.txt        # and fill in
+cp api_keys_llama.txt.example api_keys_llama.txt  # and fill in
 
 export ENTREZ_EMAIL="you@example.edu"   # NCBI requires a contact address
 ```
@@ -47,12 +49,12 @@ command in order, reports which inputs are present or missing and which stages
 are already complete, then exits non-zero if anything needed is absent.
 
 ```bash
-PROTOPURE_DRYRUN=1 bash azo/run_azo.sh
-PROTOPURE_DRYRUN=1 bash applications/run_applications.sh sdrs
+PROTOPURE_DRYRUN=1 bash replication/azo/run_azo.sh
+PROTOPURE_DRYRUN=1 bash replication/applications/run_applications.sh sdrs
 ```
 
 ```
-  [env ok]        /home/you/miniconda3/envs/llm_extractor_/bin/python
+  [env ok]        /home/you/miniconda3/envs/protopure/bin/python
   [input ok]      .../data/ground_truth/azo_gt.json
   [INPUT MISSING] .../outputs/pdfs/azo_reductases/
                   The 31 azoreductase PDFs do not ship -- see the header of this script.
@@ -70,21 +72,21 @@ environment or an absent input before a paid stage has started.
 ## Running
 
 ```bash
-bash azo/run_azo.sh
-bash sams/run_sams.sh
+bash replication/azo/run_azo.sh
+bash replication/sams/run_sams.sh
 
-bash applications/run_applications.sh                  # all six targets
-bash applications/run_applications.sh sdrs hsp_70      # just these two
+bash replication/applications/run_applications.sh              # all six targets
+bash replication/applications/run_applications.sh sdrs hsp_70  # just these two
 
-bash clustering/run_clustering.sh                      # grid + summary + final
-bash clustering/run_clustering.sh final                # just the reported run
+bash replication/clustering/run_clustering.sh                  # grid + summary + final
+bash replication/clustering/run_clustering.sh final            # just the reported run
 ```
 
 On SLURM, wrap whichever you want in your own submission, e.g.
 
 ```bash
 sbatch --job-name=protopure --cpus-per-task=10 --mem=30G --gpus=1 \
-       --wrap="bash clustering/run_clustering.sh"
+       --wrap="bash replication/clustering/run_clustering.sh"
 ```
 
 ## The six application targets
@@ -133,5 +135,5 @@ Not part of any flow above:
 
 ```bash
 # per-corpus paper counts and UniProt coverage
-cd .. && python protopure/retrieve/check_number_papers.py
+python protopure/retrieve/check_number_papers.py
 ```

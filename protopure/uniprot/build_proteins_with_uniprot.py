@@ -15,7 +15,9 @@ import pandas as pd
 
 # See map_uniprot_localization.py for the environment variables; the defaults
 # are unchanged from the run that produced the published results.
-DASH = os.environ.get("PROTOPURE_DASHBOARD", "/data/ralmadamonter/llm_dashboard")
+DASH = os.environ.get("PROTOPURE_DASHBOARD",
+                      os.path.join(os.path.dirname(os.path.dirname(
+                          os.path.dirname(os.path.abspath(__file__)))), "outputs"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC  = os.environ.get("PROTOPURE_PROTEINS_JSON",
                       os.path.join(DASH, "data", "proteins.json.gz"))

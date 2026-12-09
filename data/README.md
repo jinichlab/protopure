@@ -54,7 +54,7 @@ will not be byte-identical to what ships here.
 One manifest per collection, recording the papers that were actually retrieved.
 These are the **published corpora** — the PMID lists the paper's numbers were
 computed over. Keys are PMIDs; each value carries `title`, `pub_date`,
-`source`, `url`, `Format` (`pdf` or `xml`) and `Path`.
+`source`, `url` and `Format` (`pdf` or `xml`).
 
 | File | Papers | Collection |
 |---|---|---|
@@ -78,11 +78,12 @@ reduction is large (HSP70: 798 → 448); where it does not, nothing is removed
 (*T. thermophilus*: 224 → 224). The `_filtered` variant is the one the
 downstream stages were run on.
 
-> **The `Path` values point at the machine the paper was produced on.** They are
-> kept as provenance, not as something to read. Nothing in this repository
-> resolves a PDF through them: the replication scripts download their own copies
-> and write their own manifests, and use these files only to report how much of
-> the published corpus a fresh download reproduced.
+> **These manifests are a record, not runnable input.** They list which PMIDs
+> were in which collection; they carry no local file paths, so nothing here
+> resolves a PDF through them. The replication scripts download their own
+> copies and write their own manifests, and use these only to report how much
+> of the published corpus a fresh download reproduced. `replication/sams/run_sams.sh`
+> additionally rebases `sam_pdfs.json` onto whatever PDFs you supply.
 
 ---
 

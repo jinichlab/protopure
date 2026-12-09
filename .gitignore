@@ -35,3 +35,7 @@ api_key*.txt
 # internal tooling -- text audits and the old-repo cleanup planner; not published
 tools/
 repo_cleanup/
+
+# Zenodo deposit tooling -- local only; CITATION.cff and .zenodo.json live at the root,
+# which is the only place GitHub and the Zenodo webhook read them from
+deposit/

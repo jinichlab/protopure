@@ -3,7 +3,9 @@
 Map each extracted protein record to a UniProt (Swiss-Prot) accession and a
 subcellular-localization class.
 
-Input   : llm_dashboard/data/proteins.json.gz  (enzyme_name + organism_source per record)
+Input   : the extracted purification records (enzyme_name + organism_source per
+          record); set PROTOPURE_PROTEINS_JSON, or take
+          protopure_purification_records.json.gz from the data deposit
 Ref     : Swiss-Prot TSV dump, downloaded once to CACHE_DIR
 Output  : protein_uniprot_localization.csv     (one row per protein record)
 
@@ -37,7 +39,9 @@ import requests
 #                             (.json or .json.gz)
 #   PROTOPURE_UNIPROT_CACHE   where the Swiss-Prot dump and indexes live
 #   PROTOPURE_LOCALIZATION_CSV  this stage's output table
-DASH      = os.environ.get("PROTOPURE_DASHBOARD", "/data/ralmadamonter/llm_dashboard")
+DASH = os.environ.get("PROTOPURE_DASHBOARD",
+                      os.path.join(os.path.dirname(os.path.dirname(
+                          os.path.dirname(os.path.abspath(__file__)))), "outputs"))
 HERE      = os.path.dirname(os.path.abspath(__file__))
 PROTEINS  = os.environ.get("PROTOPURE_PROTEINS_JSON",
                            os.path.join(DASH, "data", "proteins.json.gz"))

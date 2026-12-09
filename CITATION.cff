@@ -13,7 +13,7 @@ abstract: >-
   embeddings.
 type: software
 license: MIT
-repository-code: "https://github.com/jinichlab/llm_extractor"
+repository-code: "https://github.com/jinichlab/protopure"
 url: "https://huggingface.co/spaces/richiam/ProtoPure"
 keywords:
   - protein purification

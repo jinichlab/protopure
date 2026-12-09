@@ -9,7 +9,7 @@ A pipeline for automated extraction of protein purification conditions from scie
 `run_pipeline_extraction.sh` runs the entire pipeline from a UniProt table to structured purification data. Choose `rag` or `norag` extraction mode.
 
 ```bash
-conda activate llm_extractor_enviroment
+conda activate protopure
 
 bash run_pipeline_extraction.sh \
   -s protopure/ \
@@ -95,7 +95,11 @@ protopure/
 │   │   ├── prompt_rag.py             # extraction prompts (with RAG)
 │   │   └── evaluator.py              # LLM-as-judge prompts
 │   └── common/                       # shared loaders, converters, metrics
-├── analysis/                         # scripts that produce the paper's figures
+├── analysis/                         # the paper's figures -- see analysis/README.md
+│   ├── download_figure_data.sh       # fetch just the data the figures need
+│   ├── run_corpus_figures.sh         # one runner per section
+│   ├── run_grid_figures.sh
+│   └── run_benchmark_figures.sh
 │   ├── benchmark/                    # extraction quality, LLM judge, BERTScore
 │   ├── grid/                         # embedding-model grid search
 │   └── corpus/                       # corpus-scale figures
@@ -109,7 +113,8 @@ protopure/
 │   ├── ground_truth/                 # curated gold-standard records
 │   ├── corpus/                       # per-collection PMID manifests
 │   └── uniprot/                      # UniProt source tables (.tsv.gz)
-├── deposit/                          # builds and uploads the Zenodo record
+├── CITATION.cff                      # how to cite (GitHub reads this at the root)
+├── .zenodo.json                      # metadata for the Zenodo record a release creates
 ├── reproducibility/                  # input checksums + verification script
 ├── environment.yml
 └── LICENSE
@@ -129,7 +134,7 @@ git clone https://github.com/jinichlab/protopure.git
 cd protopure
 
 conda env create -f environment.yml
-conda activate llm_extractor_enviroment
+conda activate protopure
 ```
 
 `mamba env create -f environment.yml` does the same thing considerably faster if

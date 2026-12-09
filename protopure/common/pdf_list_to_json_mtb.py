@@ -13,8 +13,7 @@ for _d in ("prompts", "common", "retrieve"):
         _sys.path.insert(0, _p)
 # ---------------------------------------------------------------------------
 
-import sys
-sys.path.append("/data/ralmadamonter/llm_project/scripts")
+# download_from_paperscraper is importable via the repo-relative shim above.
 from download_from_paperscraper import check_downloaded, fetch_data
 
 fetch_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
