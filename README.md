@@ -120,6 +120,26 @@ protopure/
 └── LICENSE
 ```
 
+## Citation
+
+If you use ProtoPure, please cite the preprint and the dataset.
+
+> Almada-Monter, R., Martinez-Lomeli, J., Garay, E., Trevilla-Santa Ana, J.,
+> Spencer, A., Siordia, A., Chordiya, P., Luna-Armijo, S., Espinoza-Herrera, J.,
+> Roethler, N., Veskimägi, S. M., Uppal, A., Shamshoum, M., & Jinich, A. (2026).
+> *ProtoPure: Literature Mining and Analysis of Protein Purification Protocols
+> at Proteome Scale*. bioRxiv. <https://doi.org/10.64898/2026.10.26.762056>
+
+| | DOI |
+|---|---|
+| Preprint | [10.64898/2026.10.26.762056](https://doi.org/10.64898/2026.10.26.762056) |
+| Dataset | [10.5281/zenodo.24767276](https://doi.org/10.5281/zenodo.24767276) |
+
+`CITATION.cff` at the repository root carries the same details in machine-readable
+form, so GitHub's "Cite this repository" button and reference managers stay in step.
+
+---
+
 Generated output (`outputs/`, `pdfs/`, `vectorstores/`, figures) is excluded from git tracking; see `.gitignore`. The published data, including the extracted records, cluster assignments and sentence embeddings, is deposited at Zenodo (DOI: 10.5281/zenodo.24767276).
 
 ---
